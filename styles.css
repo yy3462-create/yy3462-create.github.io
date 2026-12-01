@@ -29,3 +29,9 @@
 
 /* Links to research affiliations */
 .institution-link{text-decoration:underline;text-decoration-color:#b5c0cb;text-underline-offset:3px}.institution-link:hover{text-decoration-color:currentColor}
+
+/* Public publisher listing for the CEIBS case. */
+.case-listing { max-width: 650px; margin-top: 18px; }
+.case-listing img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.case-listing figcaption { margin-top: 6px; font-size: .76rem; line-height: 1.6; color: var(--muted); }
+.case-listing figcaption a { text-decoration: underline; text-underline-offset: 2px; }
