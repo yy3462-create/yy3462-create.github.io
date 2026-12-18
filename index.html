@@ -58,8 +58,8 @@
 <link rel="stylesheet" href="./styles.css?v=20261130-case-catalog">
 <link rel="stylesheet" href="./epa-update.css?v=20261113">
 <link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./featured-robotics.css?v=three-trials">
-<script src="./motion.js?v=three-trials" defer></script>
+<link rel="stylesheet" href="./featured-robotics.css?v=skinroutes-surface">
+<script src="./motion.js?v=skinroutes-surface" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -99,9 +99,9 @@
       <span class="icos-cover"><img src="./assets/studio/icos-standing.webp" width="1440" height="1080" alt="The four-legged ICOS prototype standing on a white tabletop" decoding="async"></span>
       <span class="gallery-caption"><strong>Locomotion Selects for Symmetry</strong><span>Evolutionary robot co-design</span></span>
     </a>
-    <a href="#character-studies">
-      <img src="./assets/studio/kinetic-characters-workbench.webp" width="1080" height="630" alt="Rendered group portrait of the one-eyed automaton, Zip and Longneck on a wooden workbench" decoding="async">
-      <span class="gallery-caption"><strong>Kinetic Characters</strong><span>Character design · Animation</span></span>
+    <a href="#skinroutes">
+      <img src="./assets/skinroutes/features.jpg" width="1280" height="720" alt="A robot face inside a circular rail with a small nozzle beside its cheek" decoding="async">
+      <span class="gallery-caption"><strong>SkinRoutes</strong><span>3D printing &amp; robotic makeup</span></span>
     </a>
     <a href="#svd">
       <img src="./assets/paintings/monet-haystacks-giverny.webp" width="320" height="262" alt="Claude Monet’s Haystacks at Giverny, a painting in the visual-style study" decoding="async">
@@ -175,11 +175,7 @@
   </div>
   <details>
     <summary>Design &amp; assembly films</summary>
-    <div class="assembly-films" aria-label="Assembly films">
-      <figure>
-        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/workflow-leg.webp" width="1026" height="880" aria-label="Exploded CAD assembly sequence for a Droplet leg"><source src="./assets/studio/workflow-leg.mp4" type="video/mp4"><a href="./assets/studio/workflow-leg.mp4">Watch the leg assembly</a></video>
-        <figcaption><a href="./robotics.html#droplet-leg-assembly">Droplet · Leg assembly →</a></figcaption>
-      </figure>
+    <div class="assembly-films" aria-label="ICOS assembly films">
       <figure>
         <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-spring-bolt-dock.webp" width="1280" height="642" aria-label="Two spring bolts engaging as an ICOS leg docks in the shell" aria-describedby="build-preview-caption"><source src="./assets/studio/icos-spring-bolt-dock.mp4" type="video/mp4"><a href="./assets/studio/icos-spring-bolt-dock.mp4">Watch the ICOS leg dock</a></video>
         <figcaption id="build-preview-caption"><a href="./robotics.html#lock-review">ICOS · Leg dock →</a></figcaption>
@@ -231,6 +227,32 @@
     </figure>
   </div>
   <div class="project-links"><a href="https://jl6017.github.io/icos-codesign/" target="_blank" rel="noopener noreferrer">Project website <span aria-hidden="true">↗</span></a><a href="https://github.com/jl6017/icos-codesign" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+</article>
+<article id="skinroutes" class="skin-study" aria-labelledby="skin-title">
+  <div class="skin-intro">
+    <p class="studio-kicker">3D printing &amp; robotic makeup</p>
+    <h3 class="studio-title" id="skin-title">SkinRoutes</h3>
+    <p>How much can you change a face without making a new mold? I’m exploring how to print fine contours and spray color onto a standard silicone face.</p>
+  </div>
+  <figure class="skin-scenes">
+    <a data-full-film data-title="SkinRoutes · 3D printing and robotic makeup" href="./assets/skinroutes/features.mp4" aria-label="Enlarge the robotic makeup animation" aria-haspopup="dialog" aria-controls="film-player">
+      <video id="skin-film" loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1280" height="720" poster="./assets/skinroutes/features.jpg" aria-label="A nozzle travels around a silicone face, tracing the upper lip and brows before adding color, blush and freckles">
+        <source src="./assets/skinroutes/features.mp4" type="video/mp4">
+      </video>
+    </a>
+    <figcaption>Concept animation · A ring-mounted nozzle follows the contours of a cast silicone face.</figcaption>
+  </figure>
+  <div class="skin-nav">
+    <div class="skin-chapters" role="group" aria-label="Jump to a stage of the makeup animation" hidden>
+      <button type="button" data-start="0" aria-pressed="true" aria-controls="skin-film"><span>01</span> Print the lip and brow contours</button>
+      <button type="button" data-start="4.3" aria-pressed="false" aria-controls="skin-film"><span>02</span> Add lip and brow color</button>
+      <button type="button" data-start="7" aria-pressed="false" aria-controls="skin-film"><span>03</span> Apply blush and freckles</button>
+    </div>
+    <div class="skin-meta">
+      <button type="button" class="motion-toggle" data-motion-toggle hidden>Pause motion</button>
+      <span>Head model · <a href="https://github.com/USC-ICT/ICT-FaceKit" target="_blank" rel="noopener noreferrer">USC ICT-FaceKit ↗</a></span>
+    </div>
+  </div>
 </article>
 <article id="epa" class="featured-study">
 <div class="study-copy"><span class="project-kicker">ALGORITHMIC ACCOUNTABILITY / FEATURED</span><h3>Who Gets Heeded?</h3><p class="project-subtitle">An Obligation-Level Audit of Responsiveness in EPA Rulemaking</p><p class="project-authors">Jianing Fan<sup>*</sup> &amp; <strong>Yue Yao<sup>*</sup></strong><br><span>* Co-first authors; equal contribution</span></p><p>Which public comments address the provisions that regulators later revise? We used an AI-assisted audit to match comments to specific legal obligations in proposed EPA rules, trace changes in the final text, and check the results against blind human review.</p><p class="recognition">ACM EAAMO ’26 · Oral paper<br>Munich, Germany · November 7, 2026</p><div class="project-links"><a href="https://dl.acm.org/doi/10.1145/3846167.3848608" target="_blank" rel="noopener noreferrer">Read the ACM paper <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2608.10329" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://conference2026.eaamo.org/program/paper_session/#who-gets-heeded-an-obligation-level-audit-of-responsiveness-in-epa-rulemaking" target="_blank" rel="noopener noreferrer">Munich program <span aria-hidden="true">↗</span></a></div></div>

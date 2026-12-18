@@ -74,6 +74,39 @@
     views.hidden = false;
   }
 
+  // The chapter markers follow the original animation, including when it
+  // loops, pauses outside the viewport or seeks while motion is disabled.
+  const makeup = document.querySelector('#skin-film');
+  const chapters = document.querySelector('.skin-chapters');
+  if (makeup && chapters) {
+    const options = [...chapters.querySelectorAll('[data-start]')];
+    const times = options.map(button => Number(button.dataset.start));
+    function showStage() {
+      options.forEach((button, i) => {
+        const end = times[i+1] ?? makeup.duration;
+        const active = makeup.currentTime >= times[i] && makeup.currentTime < end;
+        button.setAttribute('aria-pressed', String(active));
+        if (active) {
+          const progress = (makeup.currentTime - times[i]) / (end - times[i]);
+          button.style.setProperty('--played', progress * 100 + '%');
+        }
+      });
+    }
+    options.forEach((button, i) => button.addEventListener('click', () => {
+      if (makeup.readyState === 0) {
+        makeup.preload = 'auto';
+        makeup.load();
+      }
+      makeup.currentTime = times[i];
+      showStage();
+      pausedByViewer.delete(makeup);
+      sync(makeup);
+    }));
+    makeup.addEventListener('timeupdate', showStage);
+    makeup.addEventListener('seeked', showStage);
+    chapters.hidden = false;
+  }
+
   function toggleMotion() {
     enabled = !enabled;
     choice = enabled ? 'play' : 'pause';
