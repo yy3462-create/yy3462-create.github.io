@@ -30,11 +30,90 @@
       cursor: pointer;
     }
     #sound:hover { text-decoration: underline; }
-    /* Keep the native playback controls in view on shorter laptop screens. */
-    @media (min-width: 961px) and (max-height: 920px) {
-      .wrap { max-width: max(840px, calc((100svh - 224px) * 16 / 9)); }
-      .workflow-tools { padding-block: 18px 14px; }
-      .workflow-intro { margin-bottom: 18px; }
+    .chapters {
+      --gap: clamp(14px, 1.7vw, 22px);
+      margin-top: 12px;
+      background: #f5f7f6;
+      color: var(--pine);
+      border-radius: 5px;
+    }
+    .chapters summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 var(--gap);
+      min-height: 48px;
+      cursor: pointer;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .chapters summary::-webkit-details-marker { display: none; }
+    .chapters summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin: -4px 3px 0 auto;
+      border: solid var(--teal);
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    .chapters[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+    .chapters summary:hover { color: var(--teal); }
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap);
+      padding: 4px var(--gap) var(--gap);
+    }
+    .chapter-list button {
+      display: grid;
+      align-content: start;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      text-align: left;
+      font: 550 .91rem/1.35 var(--font);
+      letter-spacing: -.012em;
+      cursor: pointer;
+    }
+    .still {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      border-radius: 4px;
+      background: #e4e9e8;
+    }
+    .still img { position: absolute; width: 100%; max-width: none; height: auto; inset: 0; }
+    .still-portrait img { height: 100%; object-fit: cover; }
+    .still-design img { width: 200%; }
+    .still-linkage img { width: 166%; left: -66%; top: -12%; }
+    .still-transfer img { width: 140%; left: -20%; }
+    .chapter-time {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 11px 0 5px;
+      font-size: .78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--teal);
+    }
+    .chapter-time::after { content: ""; height: 1px; background: #cdd9d6; flex: 1; }
+    .chapter-list [aria-current] .still { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .chapter-list [aria-current] .chapter-time::after { background: var(--teal); }
+    .chapter-list button:hover { color: var(--teal); }
+    .chapter-list button:hover .still { box-shadow: 0 0 0 1px var(--teal); }
+    @media (min-width: 761px) and (max-height: 940px) {
+      .wrap { max-width: max(780px, calc((100svh - 278px) * 16 / 9)); }
+      .workflow-tools { padding-block: 14px 10px; }
+      .workflow-intro { margin-bottom: 16px; }
+    }
+    @media (max-width: 680px) {
+      .chapter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chapter-list button { font-size: .82rem; }
+      .chapter-time { margin: 7px 0 3px; }
     }
     @media (max-width: 570px) {
       .film-meta { font-size: .81rem; }
@@ -58,6 +137,32 @@
         <a href="./assets/studio/becoming-1080p.mp4">Watch Becoming (MP4)</a>
       </video>
     </figure>
+    <details class="chapters" hidden>
+      <summary>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M2 5h2m4 0h10M2 10h2m4 0h10M2 15h2m4 0h10"/>
+        </svg>
+        Chapters
+      </summary>
+      <div class="chapter-list">
+        <button type="button" aria-controls="film" data-start="0">
+          <span class="still still-portrait"><img src="./assets/studio/becoming-poster.webp" loading="lazy" alt=""></span>
+          <span class="chapter-time">0:00</span>Concept Film
+        </button>
+        <button type="button" aria-controls="film" data-start="35">
+          <span class="still still-design"><img src="./assets/studio/becoming-design.webp" loading="lazy" alt=""></span>
+          <span class="chapter-time">0:35</span>Design &amp; CAD
+        </button>
+        <button type="button" aria-controls="film" data-start="89">
+          <span class="still still-linkage"><img src="./assets/studio/becoming-linkage.webp" loading="lazy" alt=""></span>
+          <span class="chapter-time">1:29</span>Leg Assembly
+        </button>
+        <button type="button" aria-controls="film" data-start="130">
+          <span class="still still-transfer"><img src="./assets/studio/becoming-transfer.webp" loading="lazy" alt=""></span>
+          <span class="chapter-time">2:10</span>Sim2Real
+        </button>
+      </div>
+    </details>
   </main>
   <footer class="site-footer wrap"><span>© 2026 Yue Yao</span><a href="./#work">Return to portfolio ↑</a></footer>
   <script>
@@ -68,6 +173,43 @@
       film.muted = false;
       if (film.paused) film.play().catch(() => {});
     });
+    const chapters = document.querySelector('.chapters');
+    const cues = Array.from(chapters.querySelectorAll('button')).reverse();
+    let currentCue;
+    function highlightChapter() {
+      const time = film.currentTime;
+      const active = cues.find(cue => Number(cue.dataset.start) <= time);
+      if (active === currentCue) return;
+      currentCue?.removeAttribute('aria-current');
+      active?.setAttribute('aria-current', 'time');
+      currentCue = active;
+    }
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    chapters.addEventListener('toggle', () => {
+      if (!chapters.open) return;
+      highlightChapter();
+      const top = film.getBoundingClientRect().top;
+      const bottom = chapters.getBoundingClientRect().bottom;
+      if (bottom <= innerHeight && top >= 0) return;
+      // Keep the whole player and the open chapter strip together when they fit.
+      const spare = innerHeight - (bottom - top);
+      const offset = spare >= 0 ? top - Math.min(12, spare / 2) : bottom - innerHeight;
+      window.scrollBy({ top: offset, behavior: motion.matches ? 'instant' : 'smooth' });
+    });
+    for (const cue of cues) {
+      cue.addEventListener('click', () => {
+        film.currentTime = Number(cue.dataset.start);
+        highlightChapter();
+        film.play().catch(() => {});
+        if (film.getBoundingClientRect().top < 0) {
+          film.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
+        }
+      });
+    }
+    film.addEventListener('timeupdate', () => {
+      if (chapters.open) highlightChapter();
+    });
+    chapters.hidden = false;
     // Direct visits may need muted autoplay. The native player remains usable if both attempts are blocked.
     film.play().catch(error => {
       if (error.name !== 'NotAllowedError') return;
