@@ -52,6 +52,27 @@
     observer.observe(video);
   }
 
+  // Only the visible view participates in the same autoplay and pause rules as the other films.
+  const views = document.querySelector('.icos-views');
+  if (views) {
+    const options = Array.from(views.querySelectorAll('button[aria-controls]'));
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        for (const button of options) {
+          const active = button === option;
+          button.setAttribute('aria-pressed', String(active));
+          const clip = document.getElementById(button.getAttribute('aria-controls'));
+          clip.hidden = !active;
+          if (!active) {
+            visible.delete(clip);
+            clip.pause();
+          }
+        }
+      });
+    }
+    views.hidden = false;
+  }
+
   function toggleMotion() {
     enabled = !enabled;
     choice = enabled ? 'play' : 'pause';

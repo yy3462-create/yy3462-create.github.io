@@ -58,8 +58,8 @@
 <link rel="stylesheet" href="./styles.css?v=20261130-case-catalog">
 <link rel="stylesheet" href="./epa-update.css?v=20261113">
 <link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./featured-robotics.css?v=icos-hardware">
-<script src="./motion.js?v=becoming" defer></script>
+<link rel="stylesheet" href="./featured-robotics.css?v=icos-views">
+<script src="./motion.js?v=icos-views" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -84,10 +84,10 @@
       <span class="gallery-caption"><strong>ReTracing</strong><span>Human–robot performance</span></span>
     </a>
     <a href="#robot-design">
-      <img src="./assets/studio/icos-4332-cad.webp" width="960" height="540" alt="Articulated legs and exposed electronics on the modular ICOS robot in CAD" decoding="async">
+      <img class="shell-studies" src="./assets/studio/icos-cad-shells.webp" width="1546" height="470" alt="Three CAD views of the ICOS shell with reflected faces highlighted in red and blue" decoding="async">
       <span class="gallery-caption"><strong>Robot Design in Motion</strong><span>Mechanical design and assembly</span></span>
     </a>
-    <a href="./robotics.html#becoming">
+    <a data-full-film href="./assets/studio/becoming-1080p.mp4" aria-haspopup="dialog" aria-controls="film-player">
       <img src="./assets/studio/becoming-reflections.webp" width="1440" height="810" alt="Close-up of Droplet’s black lattice shell against colorful reflections in the film Becoming" decoding="async">
       <span class="gallery-caption"><strong>Becoming</strong><span>Droplet · Short film, 3:24</span></span>
     </a>
@@ -113,6 +113,13 @@
     </a>
   </nav>
 </section>
+<dialog id="film-player" closedby="any" aria-labelledby="film-player-title">
+  <form method="dialog">
+    <strong id="film-player-title">Becoming</strong>
+    <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+  </form>
+  <video controls playsinline preload="none" aria-label="Becoming, full film by Yue Yao"></video>
+</dialog>
 <section id="about" class="about-layout wrap" aria-labelledby="about-heading"><div class="about-main"><h2 id="about-heading" class="ruled-heading">About</h2><p>I am an <strong>M.B.A. candidate at Columbia University</strong>, focusing on <strong>Data Science and Artificial Intelligence</strong>. My research spans <strong>robotic co-design, human–robot interaction, and algorithmic accountability</strong>. My background in art history and visual culture at the University of Oxford and the University of British Columbia informs my work on creative robotics and cultural analytics.</p><p>At <strong>Columbia University’s <a class="institution-link" href="https://www.creativemachineslab.com/" target="_blank" rel="noopener noreferrer">Creative Machines Lab</a></strong>, I contribute to research in creative robotics and embodied AI. As a <strong>Data and AI Fellow</strong> in the <strong>United Nations Executive Office of the Secretary-General (EOSG)</strong>, I support data and AI workflows for the <a class="institution-link" href="https://crafd.io/" target="_blank" rel="noopener noreferrer">Complex Risk Analytics Fund (CRAF’d)</a>. My work connects computational methods with questions of culture, governance, and human experience.</p>
 <details class="biography"><summary><span>Biography</span><span class="details-indicator" aria-hidden="true"></span></summary><div class="biography-body"><p>My path began with art history: a B.A. (Honours) at the University of British Columbia, followed by an M.St. in History of Art and Visual Culture at the University of Oxford. I later worked in banking and management research before pursuing an M.B.A. at Columbia Business School.</p><p>At Shanghai Pudong Development Bank, I worked on policy frameworks and data-supported workforce planning. At CEIBS, I contributed to business cases and white-paper research on entrepreneurship and internationalization. That experience continues to inform my research on AI, institutions, and technology governance.</p></div></details></div>
 <aside class="about-sidebar"><div class="interest-panel"><h3>Research Interests</h3><div class="interest-tags"><span>Embodied AI</span><span>Creative Robotics</span><span>Human–Robot Interaction</span><span>Cultural Analytics</span><span>AI Governance</span><span>Algorithmic Accountability</span><span>Computational Social Science</span></div></div><div class="current-panel"><h3>Current Work</h3><p><strong>Columbia University</strong><br><a class="institution-link" href="https://www.creativemachineslab.com/" target="_blank" rel="noopener noreferrer">Creative Machines Lab</a></p><p><strong>United Nations · EOSG</strong><br>Data and AI Fellow · <a class="institution-link" href="https://crafd.io/" target="_blank" rel="noopener noreferrer">CRAF’d</a></p></div></aside></section>
@@ -133,8 +140,8 @@
   <div>
     <p class="studio-kicker">Embodied AI · Mechanical design</p>
     <h3 id="robot-design-title">Robot Design in Motion</h3>
-    <p>How do you attach a leg to any of the 20 faces of an ICOS robot? I iterated through five dock designs, starting with a separate plate and two latches. When GPT suggested a steel pin, Claude flagged the extra loose part. I chose two printed spring bolts for the next version.</p>
-    <div class="project-links"><a href="./robotics.html#becoming">Becoming · Short film, 3:24 <span aria-hidden="true">→</span></a><a href="./robotics.html#design-revisions">Five revisions and the AI design review <span aria-hidden="true">→</span></a><a href="./robotics.html">View all robot films <span aria-hidden="true">→</span></a></div>
+    <p>How do you attach a leg to any of the <a class="institution-link" href="./assets/studio/icos-cad-annotated.webp" target="_blank" rel="noopener" aria-label="20 faces of an ICOS robot, view the full shell and servo mount diagram">20 faces of an ICOS robot</a>? I iterated through five dock designs, starting with a separate plate and two latches. When GPT suggested a steel pin, Claude flagged the extra loose part. I chose two printed spring bolts for the next version.</p>
+    <div class="project-links"><a data-full-film href="./assets/studio/becoming-1080p.mp4" aria-haspopup="dialog" aria-controls="film-player">Watch Becoming · 3:24 <span aria-hidden="true">▶</span></a><a href="./robotics.html#design-revisions">Five revisions and the AI design review <span aria-hidden="true">→</span></a><a href="./robotics.html">View all robot films <span aria-hidden="true">→</span></a></div>
   </div>
   <div class="assembly-films" aria-label="Assembly films">
     <figure>
@@ -159,11 +166,22 @@
     <p>How does the arrangement of a robot’s legs shape the gait it learns? We studied 18 configurations in simulation. The ICOS prototype shows how four legs attach to different faces of the same icosahedral body.</p>
     <p class="recognition">IROS 2026 Workshop · Accepted</p>
   </div>
-  <figure class="icos-prototype">
-    <a class="figure-link" href="./assets/studio/icos-standing.webp" target="_blank" rel="noopener" aria-label="Enlarge the photograph of the four-legged ICOS prototype">
-      <img src="./assets/studio/icos-standing.webp" width="1440" height="1080" loading="lazy" alt="Standing ICOS prototype with four articulated legs attached to a 3D-printed shell">
-    </a>
-    <figcaption>ICOS · Four-legged prototype</figcaption>
+  <figure class="icos-prototype" aria-label="Four-legged ICOS robot">
+    <video id="icos-hardware" loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1088" height="816" poster="./assets/studio/icos-prototype-orbit.webp" aria-label="The camera moves around the standing ICOS prototype for a close look at its leg mounts">
+      <source src="./assets/studio/icos-prototype-orbit.mp4" type="video/mp4">
+      <a href="./assets/studio/icos-prototype-orbit.mp4">Watch the prototype close-up</a>
+    </video>
+    <video id="icos-turntable" hidden loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="720" height="540" poster="./assets/studio/icos-4332-cad.webp" aria-label="A complete rotation of the ICOS 4332 CAD model">
+      <source src="./assets/studio/icos-cad-turntable.mp4" type="video/mp4">
+      <a href="./assets/studio/icos-cad-turntable.mp4">Watch the CAD rotation</a>
+    </video>
+    <figcaption>
+      <div class="icos-views" role="group" aria-label="Choose an ICOS view" hidden>
+        <button type="button" aria-controls="icos-hardware" aria-pressed="true">Prototype</button>
+        <button type="button" aria-controls="icos-turntable" aria-pressed="false">360° CAD</button>
+      </div>
+      <a href="./assets/studio/icos-standing.webp" target="_blank" rel="noopener" aria-label="Open the photograph of the four-legged ICOS prototype">Photo <span aria-hidden="true">↗</span></a>
+    </figcaption>
   </figure>
   <div class="gait-comparison">
     <figure>
