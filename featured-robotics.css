@@ -27,7 +27,7 @@
   border-image: url("./assets/studio/icos-standing.webp") 4% 5% 4% 13% fill / 8.6% 23.91% stretch;
 }
 .project-gallery .shell-studies { object-fit: contain; background: #fff; filter: brightness(.965); }
-.project-gallery [data-full-film] .gallery-caption::after {
+.project-gallery .film-link .gallery-caption::after {
   content: "";
   top: 16px;
   border-block: 5px solid transparent;

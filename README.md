@@ -11,6 +11,7 @@ The site uses plain HTML and CSS, with a small JavaScript interaction on the SVD
 ## Media credits
 
 - Portrait supplied by Yue Yao.
+- Education marks from Wikimedia Commons, [University of Oxford](https://commons.wikimedia.org/wiki/File:University_of_Oxford.svg) and [The University of British Columbia](https://commons.wikimedia.org/wiki/File:British_columbia_ca_univ_logo.svg).
 - ReTracing photograph: Yitong Wang and Yue Yao, Figure 2 of [ReTracing](https://arxiv.org/html/2602.11242v1), CC BY 4.0. The original credit is also displayed beside the image on the website.
 
 - EPA audit: [ACM proceedings paper](https://doi.org/10.1145/3846167.3848608). Figures 1 and 2 (left) from the [camera-ready manuscript](https://arxiv.org/html/2608.10329v2), Jianing Fan and Yue Yao, CC BY 4.0. The oral paper appears on the [Munich program](https://conference2026.eaamo.org/program/paper_session/).
@@ -30,7 +31,7 @@ Exploratory projects are presented briefly in Explorations, separately from publ
 
 - UBC writing: *Memory, Space, and Selfhood in Transition: Yin Xiuzhen’s Heterotopographic Vision of Beijing*, Yue Yao, 2019. Listed as a symposium presentation in the [official UBC program](https://ahva.ubc.ca/events/event/15th-annual-undergraduate-art-history-symposium/), not as a confirmed journal publication. The supplied 11-page essay is preserved unchanged. Homepage image is Figure 1, *Portable City: Beijing* (2001), extracted without cropping; © 2019 Yin Xiuzhen, courtesy of Pace Gallery. The artwork is by Yin Xiuzhen; Yue Yao is the essay author.
 
-- *Becoming* (2026, 3:24) plays in a dialog directly from Selected work. The 1080p video with its original stereo track loads on demand. The Droplet chapter of the AI Design Workflow page also includes a muted preview. Concept and robot design by Yue Yao, photography by Keely Huang.
+- *Becoming* (2026, 3:24) opens on its own [film page](./becoming.html) from Selected work. It starts the 1080p film with its original stereo track and falls back to muted playback when the browser blocks sound. The Droplet chapter of the AI Design Workflow page also includes a muted preview. Concept and robot design by Yue Yao, photography by Keely Huang.
 - The *Becoming* cover comes from the mirrored set at 00:27.87. The AI workflow cover shows the hinge pin at 00:13.5 in the leg assembly video. The *Locomotion Selects for Symmetry* cover shows the four-legged ICOS prototype standing on a white tabletop. The two gait videos remain simulation replays.
 - The *Robot Design in Motion* cover shows the three ICOS shell CAD diagrams. The linked full figure includes the scores, reflection plane legend and servo mount.
 - The cover jumps to `#sim-to-real`. Each of three pilot films pairs a carpet trial with an independent MuJoCo replay of the same controller. The camera framing follows the physical robot. Compare footfalls and heading within a pair. The clips have different durations and training goals. Each file keeps its two views in sync, including on mobile.
