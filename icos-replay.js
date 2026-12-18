@@ -3,6 +3,50 @@
   const root = document.querySelector('#leg-layouts');
   if (!root) return;
   const find = selector => root.querySelector(selector);
+  const featured = !!root.closest('.gait-comparison');
+  // Static controls shared by the home and workflow pages. No remote markup.
+  root.insertAdjacentHTML('afterbegin', `
+    <div class="replay-widget" role="group" aria-label="Interactive ICOS gait replay" hidden>
+      <div class="layout-options" role="group" aria-label="Leg layout">
+        <button type="button" data-layout="champ" aria-pressed="false">Champion</button>
+        <button type="button" data-layout="inner" aria-pressed="false">Inner</button>
+        <button type="button" data-layout="diag" aria-pressed="true">Diagonal</button>
+        <button type="button" data-layout="side" aria-pressed="false">Same side</button>
+      </div>
+      <div class="replay-stage">
+        <canvas class="walk-view" tabindex="0" aria-label="ICOS simulation. Drag or use arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
+        <div class="walk-metrics">
+          <div class="walk-stat"><span>From start</span><output aria-label="Distance from start" aria-live="off">0.00 m</output></div>
+          <div class="walk-stat path-stat"><span>Path traveled</span><output aria-label="Path traveled" aria-live="off">0.00 m</output></div>
+        </div>
+        <button type="button" class="route-view" aria-label="Full route" aria-pressed="false" title="Toggle full route">
+          <svg viewBox="0 0 120 40" aria-hidden="true">
+            <path class="path-ahead"/><path class="path-covered"/><circle r="3.5"/>
+          </svg>
+          <span>Full route</span>
+        </button>
+        <div class="orbit-tools">
+          <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="walk-controls">
+        <button type="button" class="walk-toggle" aria-label="Pause simulation">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="pause-icon" d="M4 2h3.5v14H4zM10.5 2H14v14h-3.5z"/>
+            <path class="play-icon" d="M4 2 16 9 4 16Z"/>
+          </svg>
+        </button>
+        <input type="range" aria-label="Simulation time in seconds" min="0" max="20" step="0.1" value="0">
+        <output class="walk-time" aria-live="off">0.0 / 20 s</output>
+        <select class="walk-speed" aria-label="Playback speed">
+          <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+    </div>`);
   const widget = find('.replay-widget');
   const backup = find('.walk-backup');
   const canvas = find('.walk-view');
@@ -32,11 +76,11 @@
   function init(T, data) {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.setClearColor(0xf4f6f4);
+    renderer.setClearColor(featured ? 0x1c2637 : 0xf4f6f4);
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(30, 1, 5, 40000);
     camera.up.set(0, 0, 1);
-    const sky = new T.HemisphereLight(0xffffff, 0x7f8b88, .64);
+    const sky = new T.HemisphereLight(0xffffff, 0x7f8b88, featured ? .76 : .64);
     sky.position.set(0, 0, 1);
     const sun = new T.DirectionalLight(0xfff9ed, .49);
     renderer.shadowMap.enabled = true;
@@ -49,10 +93,27 @@
     const ground = new T.Mesh(new T.PlaneGeometry(22000, 22000),
       new T.ShadowMaterial({ color: 0x253432, opacity: .22 }));
     ground.receiveShadow = true;
-    const grid = new T.GridHelper(18000, 36, 0xb9cbc3, 0xd6dfdb);
+    const grid = new T.GridHelper(18000, featured ? 90 : 36, featured ? 0x42536a : 0xb9cbc3, featured ? 0x283649 : 0xd6dfdb);
     grid.rotation.x = Math.PI / 2;
     grid.position.set(3000, 0, .4);
     scene.add(ground, grid, sky, sun, sun.target);
+
+    // A narrow ground ribbon keeps the route legible at both camera scales.
+    function groundTrail(points) {
+      const vertices = [], indices = [];
+      for (let i = 0; i < points.length; ++i) {
+        const a = points[Math.max(0, i-2)], b = points[Math.min(points.length-1, i+2)];
+        const normal = new T.Vector3(a.y-b.y, b.x-a.x, 0).normalize().multiplyScalar(6);
+        const p = points[i];
+        vertices.push(p.x + normal.x, p.y + normal.y, p.z, p.x - normal.x, p.y - normal.y, p.z);
+        const k = 2*i;
+        if (i) indices.push(k-2,k-1,k,k,k-1,k+1);
+      }
+      const strip = new T.BufferGeometry();
+      strip.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+      strip.setIndex(indices);
+      return new T.Mesh(strip, new T.MeshBasicMaterial({color: 0x93e5d3, side: T.DoubleSide}));
+    }
 
     // Decode the shared meshes once. Model and trajectory coordinates are in mm, Z up.
     const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0)).buffer;
@@ -107,9 +168,15 @@
       const center = bounds.getCenter(new T.Vector3());
       const size = bounds.getSize(new T.Vector3());
       const track = new T.BufferGeometry().setFromPoints(points);
-      const past = new T.Line(track, new T.LineBasicMaterial({ color: 0x246456 }));
+      // Accumulate the measured horizontal path once. The linear distance
+      // from the starting position is deliberately a separate readout.
+      const lengths = new Float64Array(points.length);
+      for (let i = 1; i < points.length; ++i) {
+        lengths[i] = lengths[i-1] + points[i].distanceTo(points[i-1]);
+      }
+      const past = featured ? groundTrail(points) : new T.Line(track, new T.LineBasicMaterial({ color: 0x246456 }));
       const future = new T.Line(track.clone(), new T.LineDashedMaterial({
-        color: 0x829691, dashSize: 50, gapSize: 35
+        color: featured ? 0x91a6bf : 0x829691, dashSize: 50, gapSize: 35
       }));
       future.computeLineDistances();
       const scale = Math.min(108 / size.x, 30 / size.y);
@@ -117,7 +184,7 @@
       const route = map.filter((_, i) => i % 5 === 0);
       const group = new T.Group();
       group.add(torso, future, past);
-      return {group, torso, joints, walk, frames, center, size, map, route, future, past};
+      return {group, torso, joints, walk, frames, center, size, map, route, future, past, lengths};
     }
 
     const buttons = [...root.querySelectorAll('[data-layout]')];
@@ -125,6 +192,7 @@
     const routePath = find('.path-covered');
     const marker = find('.route-view circle');
     const distance = find('.walk-stat output');
+    const traveled = find('.path-stat output');
     const time = find('.walk-time');
     const seek = find('input');
     const speed = find('.walk-speed');
@@ -158,8 +226,8 @@
         const {base, axis} = joint.userData;
         joint.quaternion.copy(base).multiply(turn.setFromAxisAngle(axis, pose[7+i]));
       });
-      past.geometry.setDrawRange(0, k+1);
-      future.visible = fullRoute;
+      past.geometry.setDrawRange(0, featured ? 6*k : k+1);
+      future.visible = featured || fullRoute;
       future.geometry.setDrawRange(k, walk.n-k);
       sun.target.position.copy(torso.position);
       sun.position.copy(torso.position).add(offset);
@@ -169,13 +237,18 @@
       const {azimuth, elevation, zoom} = view;
       const radius = zoom * (fullRoute
         ? 2.33 * Math.max((size.x + 1050)/camera.aspect, size.y + 1100)
-        : 1550 * Math.max(1, 1.52/camera.aspect));
+        : (featured ? 1375 : 1550) * Math.max(1, 1.52/camera.aspect));
       camera.position.set(Math.cos(azimuth)*Math.cos(elevation), Math.sin(azimuth)*Math.cos(elevation),
         Math.sin(elevation)).multiplyScalar(radius).add(look);
       camera.lookAt(look);
       renderer.render(scene, camera);
 
-      distance.textContent = (Math.hypot(pose[0], pose[1])/1000).toFixed(2) + ' m';
+      distance.textContent = (Math.hypot(pose[0]-frames[0]*walk.sp, pose[1]-frames[1]*walk.sp)/1000).toFixed(2) + ' m';
+      if (featured) {
+        const {lengths} = current;
+        const length = lengths[k] + (lengths[next]-lengths[k]) * (f-k);
+        traveled.textContent = (length/1000).toFixed(2) + ' m';
+      }
       time.textContent = seconds.toFixed(1) + ' / 20 s';
       seek.value = seconds;
       routePath.setAttribute('d', 'M' + route.slice(0, Math.floor(k/5)+1).join(' ') + ' ' + map[k]);
@@ -248,7 +321,7 @@
     select(find('[data-layout][aria-pressed="true"]'));
     resize();
     backup.hidden = true;
-    find('.walk-help').textContent = 'Drag to rotate. Use + or − to zoom.';
+    find('.walk-help').textContent = featured ? 'Switch layouts or drag to rotate.' : 'Drag to rotate. Use + or − to zoom.';
     buttons.forEach(button => button.addEventListener('click', () => select(button)));
     routeButton.addEventListener('click', () => toggleRoute(!fullRoute));
     find('[data-camera="reset"]').addEventListener('click', reset);

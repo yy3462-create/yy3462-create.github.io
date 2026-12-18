@@ -61,7 +61,9 @@
 <link rel="stylesheet" href="./epa-update.css?v=20261113">
 <link rel="stylesheet" href="./studio.css?v=art-culture-1">
 <link rel="stylesheet" href="./featured-robotics.css?v=skinroutes-surface">
+<link rel="stylesheet" href="./icos-replay.css?v=layouts-2">
 <script src="./motion.js?v=skinroutes-surface" defer></script>
+<script src="./icos-replay.js?v=layouts-2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -171,7 +173,7 @@
   </div>
   <p class="trial-note">The numbers show joints per leg. Both cameras follow the robot, so screen position alone can’t tell you how far it walked.</p>
   <div class="trial-links">
-    <a href="./robotics.html#leg-layouts">Explore four leg layouts in 3D →</a>
+    <a href="#leg-layouts">Explore four leg layouts in 3D →</a>
     <a href="./assets/studio/icos-cad-annotated.webp" target="_blank" rel="noopener">Shell geometry ↗</a>
     <a href="./robotics.html#icos-builds">How the legs attach →</a>
   </div>
@@ -223,9 +225,13 @@
       <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/icos-locomotion-poster.jpg" width="960" height="540" aria-label="A3a tripod simulation replay" aria-describedby="simulation-caption"><source src="./assets/icos-locomotion.mp4" type="video/mp4"><a href="./assets/icos-locomotion.mp4">Watch the abstract tripod gait</a></video>
       <figcaption id="simulation-caption"><strong>Abstract model</strong> The A3a tripod walks on flat ground in a 20-second MuJoCo replay.</figcaption>
     </figure>
-    <figure>
-      <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-shared-shell-simulation.webp" width="800" height="450" aria-label="Asymmetric ICOS leg configuration walking in simulation" aria-describedby="shell-gait-caption"><source src="./assets/studio/icos-shared-shell-simulation.mp4" type="video/mp4"><a href="./assets/studio/icos-shared-shell-simulation.mp4">Watch the shared-shell gait</a></video>
-      <figcaption id="shell-gait-caption"><strong>Fabrication-oriented model</strong> An asymmetric leg arrangement walks in simulation on the shared ICOS shell. <a href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">Compare four configurations ↗</a></figcaption>
+    <figure class="icos-player" id="leg-layouts">
+      <a class="walk-backup" data-full-film data-title="ICOS · Diagonal gait" aria-haspopup="dialog" href="./assets/studio/icos-shared-shell-simulation.mp4" aria-label="Enlarge the recorded diagonal gait">
+        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-shared-shell-simulation.webp" width="800" height="450" aria-label="Diagonal ICOS gait in simulation" aria-describedby="shell-gait-caption">
+          <source src="./assets/studio/icos-shared-shell-simulation.mp4" type="video/mp4">
+        </video>
+      </a>
+      <figcaption id="shell-gait-caption"><strong>Fabrication-oriented model</strong> <span class="walk-help">Diagonal gait in simulation.</span> <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">View run ↗</a></figcaption>
     </figure>
   </div>
   <div class="project-links"><a href="https://jl6017.github.io/icos-codesign/" target="_blank" rel="noopener noreferrer">Project website <span aria-hidden="true">↗</span></a><a href="https://github.com/jl6017/icos-codesign" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
