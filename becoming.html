@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101112">
+  <meta name="theme-color" content="#ffffff">
   <title>Becoming | Yue Yao</title>
   <meta name="description" content="A short film about the making of Droplet, a two-legged robot by Yue Yao. Photography by Keely Huang. 2026, 3 min 24 sec.">
   <link rel="canonical" href="https://yy3462-create.github.io/becoming.html">
@@ -16,87 +16,65 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=education-1">
+  <link rel="stylesheet" href="./workflow-revisions.css?v=layouts-2">
   <style>
-    :root { color-scheme: dark; background: #101112; }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      align-content: center;
-      background: #101112;
-      color: #f6f6f4;
-    }
-    .screening {
-      width: min(92%, 1440px, calc((100vh - 180px) * 16 / 9));
-      width: min(92%, 1440px, calc((100svh - 180px) * 16 / 9));
-      margin-inline: auto;
-    }
-    header, .caption, .name { display: flex; align-items: center; gap: 16px; }
-    header, .caption { justify-content: space-between; padding: 16px 0; }
-    .brand { color: inherit; font-size: .95rem; gap: 10px; }
-    .brand-mark { border-color: currentColor; font-size: 1.3rem; padding: 3px 7px 5px 4px; }
-    .back, .credits { color: #babec2; font-size: .82rem; line-height: 1.65; }
-    .back { display: flex; align-items: center; gap: 9px; min-height: 36px; }
-    a:hover { color: white; }
-    .back:hover { text-decoration: underline; text-underline-offset: 4px; }
-    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: black; }
-    .name { gap: 12px; align-items: baseline; }
-    h1 { color: inherit; font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 600; letter-spacing: -.035em; }
-    .meta { font-size: .8rem; color: #babec2; font-variant-numeric: tabular-nums; }
-    .credits { margin-top: 5px; }
-    .credits span { display: inline-block; }
-    .credits span + span { margin-left: 18px; }
-    button {
-      flex: none;
-      padding: 9px 14px;
-      border: 1px solid #666a6d;
+    .workflow-intro { align-items: baseline; row-gap: 6px; }
+    .film-meta { color: var(--teal); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    #film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+    #sound {
+      border: 0;
+      background: none;
       color: inherit;
-      background: transparent;
-      font: 550 .84rem/1.5 var(--font);
+      font: inherit;
+      padding: 0 0 0 10px;
       cursor: pointer;
     }
-    button:hover { background: #292b2d; }
-    :focus-visible { outline: 2px solid #bbd9f5; outline-offset: 3px; }
-    @media (max-width: 680px), (orientation: portrait) {
-      .screening { width: 100%; }
-      header, .caption { padding: 18px 5%; }
-      .caption { align-items: start; gap: 8px; }
-      .name { flex-wrap: wrap; gap: 4px 12px; }
-      .credits { margin-top: 10px; }
-      .credits span { display: block; }
-      .credits span + span { margin-left: 0; }
-      button { min-height: 44px; }
+    #sound:hover { text-decoration: underline; }
+    .credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      padding: 14px 0 20px;
+      border-bottom: 1px solid var(--divider);
+      font-size: .87rem;
+      line-height: 1.55;
     }
-    @media (orientation: landscape) and (max-height: 540px) {
-      .screening { width: 100%; }
-      header, .caption { padding: 6px 4%; }
-      video { height: calc(100svh - 48px); object-fit: contain; }
+    .credits strong { color: var(--pine); }
+    /* Keep the native playback controls in view on shorter laptop screens. */
+    @media (min-width: 961px) and (max-height: 920px) {
+      .wrap { max-width: max(840px, calc((100svh - 224px) * 16 / 9)); }
+      .workflow-tools { padding-block: 18px 14px; }
+      .workflow-intro { margin-bottom: 18px; }
+    }
+    @media (max-width: 570px) {
+      .film-meta, .credits { font-size: .81rem; }
+      .credits { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="screening">
-    <header>
-      <a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span> Yue Yao</a>
-      <a class="back" href="./#project-gallery"><span aria-hidden="true">←</span> Selected work</a>
+  <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Culture</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
+  <main id="main" class="wrap workflow">
+    <div class="workflow-tools">
+      <a href="./#project-gallery"><span aria-hidden="true">←</span> Selected work</a>
+      <button type="button" id="sound" aria-controls="film" hidden>Unmute</button>
+    </div>
+    <header class="workflow-intro">
+      <h1 id="title">Becoming</h1>
+      <p class="film-meta">Droplet · Short film · 2026 · 3:24</p>
     </header>
-    <main>
+    <figure>
       <video id="film" width="1920" height="1080" aria-labelledby="title" playsinline autoplay controls
              poster="./assets/studio/becoming-reflections.webp" src="./assets/studio/becoming-1080p.mp4">
         <a href="./assets/studio/becoming-1080p.mp4">Watch Becoming (MP4)</a>
       </video>
-      <div class="caption">
-        <div>
-          <div class="name">
-            <h1 id="title">Becoming</h1>
-            <p class="meta">Droplet &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 3:24</p>
-          </div>
-          <p class="credits"><span>Concept and robot design by Yue Yao</span><span>Photography by Keely Huang</span></p>
-        </div>
-        <button type="button" id="sound" aria-controls="film" hidden>Unmute</button>
-      </div>
-    </main>
-  </div>
+      <figcaption class="credits">
+        <span>Concept and robot design by <strong>Yue Yao</strong></span>
+        <span>Photography by <strong>Keely Huang</strong></span>
+      </figcaption>
+    </figure>
+  </main>
+  <footer class="site-footer wrap"><span>© 2026 Yue Yao</span><a href="./#work">Return to portfolio ↑</a></footer>
   <script>
     const film = document.getElementById('film');
     const sound = document.getElementById('sound');
