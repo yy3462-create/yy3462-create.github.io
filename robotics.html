@@ -5,9 +5,9 @@
 <meta property="og:title" content="AI Design Workflow for Robotics | Yue Yao"><meta property="og:description" content="How Yue Yao uses GPT, Claude and MuJoCo to design a biped and a modular robot, then tests the printed parts."><meta property="og:type" content="website"><meta property="og:url" content="https://yy3462-create.github.io/robotics.html"><meta property="og:image" content="https://yy3462-create.github.io/assets/studio/becoming-poster.webp">
 <meta property="og:image:alt" content="Droplet, a printed biped with a black lattice shell">
 <link rel="stylesheet" href="./styles.css?v=20260914-candidate"><link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./workflow-revisions.css?v=map-1">
+<link rel="stylesheet" href="./workflow-revisions.css?v=play-2">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><script src="./motion.js?v=design-loop-2" defer></script>
-<script src="./workflow-map.js?v=map-1" defer></script>
+<script src="./workflow-map.js?v=play-2" defer></script>
 </head><body id="ai-cad-workflow"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Writing</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
 
 <main id="main" class="wrap workflow">
@@ -34,24 +34,24 @@
           <marker id="arrow" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="10" refX="7" refY="5"><path fill="#b7cecb" d="M0 0 8 5 0 10 2 5Z"/></marker>
           <marker id="back" orient="auto" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="10" refX="7" refY="5"><path fill="#f3b27f" d="M0 0 8 5 0 10 2 5Z"/></marker>
         </defs>
-        <path class="link" d="M203 140H270"/>
-        <path class="link" d="M655 140H729"/>
-        <path class="link" d="M878 140H951"/>
-        <path class="link sim-wire" d="M344 210V236Q344 254 362 254H380"/>
-        <path class="link sim-wire" d="M549 254H567Q585 254 585 236V210"/>
-        <path class="return-wire" d="M1060 279V291Q1060 311 1040 311H691Q672 311 672 292V228Q672 210 654 210H623"/>
+        <path class="link" data-wire="brief" d="M203 140H270"/>
+        <path class="link" data-wire="choose" d="M655 140H729"/>
+        <path class="link" data-wire="build" d="M878 140H951"/>
+        <path class="link sim-wire" data-wire="simulation" d="M344 210V236Q344 254 362 254H380"/>
+        <path class="link sim-wire" data-wire="result" d="M549 254H567Q585 254 585 236V210"/>
+        <path class="return-wire" data-wire="feedback" d="M1060 279V291Q1060 311 1040 311H691Q672 311 672 292V228Q672 210 654 210H623"/>
       </svg>
       <svg class="routes narrow" viewBox="0 0 340 423" fill="none" aria-hidden="true">
         <defs>
           <marker id="small-arrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="8" refX="6" refY="4"><path fill="#b7cecb" d="M0 0 7 4 0 8 1 4Z"/></marker>
           <marker id="small-back" orient="auto" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="8" refX="6" refY="4"><path fill="#f3b27f" d="M0 0 7 4 0 8 1 4Z"/></marker>
         </defs>
-        <path class="link" d="M63 76V96"/>
-        <path class="link" d="M64 190V225Q64 237 76 237H94"/>
-        <path class="link" d="M244 237H255Q267 237 267 225V190"/>
-        <path class="link" d="M61 248V277"/>
-        <path class="link" d="M121 321H202"/>
-        <path class="return-wire" d="M303 282H310Q325 282 325 266V156Q325 144 315 144"/>
+        <path class="link" data-wire="brief" d="M63 76V96"/>
+        <path class="link" data-wire="simulation" d="M64 190V225Q64 237 76 237H94"/>
+        <path class="link" data-wire="result" d="M244 237H255Q267 237 267 225V190"/>
+        <path class="link" data-wire="choose" d="M61 248V277"/>
+        <path class="link" data-wire="build" d="M121 321H202"/>
+        <path class="return-wire" data-wire="feedback" d="M303 282H310Q325 282 325 266V156Q325 144 315 144"/>
       </svg>
       <button class="station brief" data-step="brief" type="button" aria-pressed="false" aria-controls="map-reading">
         <svg class="draft modular" viewBox="0 0 160 132" fill="none" aria-hidden="true">
@@ -86,9 +86,9 @@
         <span class="model gpt">GPT</span>
         <span class="exchange">
           <svg viewBox="0 0 140 132" fill="none" aria-hidden="true">
-            <path id="propose" d="M7 52C40 25 98 25 131 52"/><path class="signal" d="M7 52C40 25 98 25 131 52"/>
+            <path id="propose" d="M7 52C40 25 98 25 131 52"/><path class="signal" data-wire="gpt" pathLength="1" d="M7 52C40 25 98 25 131 52"/>
             <path class="tip" d="m126 42 6 11 -12 -2"/>
-            <path id="challenge" d="M132 80C99 107 41 107 8 80"/><path class="signal" d="M132 80C99 107 41 107 8 80"/>
+            <path id="challenge" d="M132 80C99 107 41 107 8 80"/><path class="signal" data-wire="claude" pathLength="1" d="M132 80C99 107 41 107 8 80"/>
             <path class="tip" d="m14 90 -7 -11 13 2"/>
           </svg>
           <span data-label="out">Propose</span>
@@ -106,7 +106,7 @@
         <svg viewBox="0 0 140 132" fill="none" aria-hidden="true">
           <path d="M70 2 134 66 70 130 6 66Z" stroke="currentColor" opacity=".55" stroke-dasharray="2 4"/>
           <path d="M70 11 125 66 70 121 15 66Z" fill="currentColor"/>
-          <path d="m50 65 14 14 26-28" fill="none" stroke="#122826" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="decision-tick" pathLength="1" d="m50 65 14 14 26-28" fill="none" stroke="#122826" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <strong>My decision</strong><span data-label="choose">What to print</span>
       </button>
@@ -160,14 +160,21 @@
       </button>
       <span class="return-label">Photo + feedback</span>
     </div>
+    <div class="beat-track" aria-hidden="true"></div>
     <div class="map-caption">
-      <div id="map-reading" aria-live="polite" aria-atomic="true">
+      <div id="map-reading" aria-live="off" aria-atomic="true">
         <strong>Model debate</strong>
         <p>GPT proposes a part. Claude looks for ways it could fail. I decide what to revise and what to test.</p>
       </div>
       <div class="step-controls" hidden>
+        <span class="readout"></span>
         <button type="button" aria-label="Previous step" data-direction="-1">←</button>
-        <span class="readout">02 / 05</span>
+        <button type="button" class="play-story" aria-label="Pause walkthrough">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path class="pause-icon" d="M4 2h3.5v14H4zM10.5 2H14v14h-3.5z"/>
+            <path class="play-icon" d="M4 2 16 9 4 16Z"/>
+          </svg>
+        </button>
         <button type="button" aria-label="Next step" data-direction="1">→</button>
       </div>
     </div>
@@ -188,39 +195,73 @@
       <p class="eyebrow">01 &nbsp; / &nbsp; Droplet &nbsp; · &nbsp; Columbia University Robotics Studio</p>
       <h2 id="droplet-title">How many legs can eight servos drive?</h2>
     </header>
-    <div class="spread">
-      <figure>
-        <a class="clip" data-full-film data-title="Droplet concept sketches" aria-haspopup="dialog" href="./assets/studio/droplet-concept-iterations.mp4" aria-label="Enlarge video, Droplet concept sketches">
-          <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1280" height="718" poster="./assets/studio/droplet-concept-iterations.webp" aria-label="Successive AI-generated studies of robot shells and legs" aria-describedby="droplet-concept-caption">
-            <source src="./assets/studio/droplet-concept-iterations.mp4" type="video/mp4">
-          </video>
-        </a>
-        <figcaption id="droplet-concept-caption"><strong>AI concept studies</strong> September 18–24</figcaption>
-      </figure>
-      <div class="case-copy">
-        <h3>From sculpture to silhouette</h3>
-        <p>I used sculpture and furniture as references, asking for a slimmer profile with each sketch.</p>
-        <p>With eight servos, each extra leg meant fewer joints per leg.</p>
-      </div>
-    </div>
-    <div class="pair gaits" id="gait-comparison">
-      <figure>
+    <figure class="leg-comparison" id="gait-comparison">
+      <figcaption id="droplet-compare-caption">
+        <strong>MuJoCo simulation</strong><span>132 walks per layout</span>
+      </figcaption>
         <a class="clip" data-full-film data-title="Comparing four, three and two legs" aria-haspopup="dialog" href="./assets/studio/droplet-leg-count-simulation.mp4" aria-label="Enlarge video, Comparing four, three and two legs">
           <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1276" height="424" poster="./assets/studio/droplet-leg-count-simulation.webp" aria-label="Three different leg layouts move side by side in simulation" aria-describedby="droplet-compare-caption">
             <source src="./assets/studio/droplet-leg-count-simulation.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="droplet-compare-caption"><strong>MuJoCo comparison</strong> I ran 132 simulations per layout, comparing two, three and four legs.</figcaption>
-      </figure>
-      <figure>
+      <div class="leg-labels">
+        <span><b>Four legs</b>2 servos per leg</span>
+        <span><b>Three legs</b>3 per front leg, 2 at the rear</span>
+        <span><b>Two legs</b>4 servos per leg</span>
+      </div>
+    </figure>
+    <div class="pair gait-choice">
+      <figure id="selected-gait">
         <a class="clip" data-full-film data-title="Droplet in MuJoCo" aria-haspopup="dialog" href="./assets/studio/droplet-gait.mp4" aria-label="Enlarge video, Droplet in MuJoCo">
           <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1280" height="598" poster="./assets/studio/droplet-gait.webp" aria-label="Two views of the biped walking in simulation" aria-describedby="gait-caption">
             <source src="./assets/studio/droplet-gait.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="gait-caption"><strong>Selected design</strong> Two legs, four powered joints each.</figcaption>
+        <figcaption id="gait-caption"><strong>Why I chose two legs</strong>I could keep the body slim and give each leg four powered joints.</figcaption>
       </figure>
+      <div class="biped-results">
+        <h3>Testing the biped</h3>
+        <p>I used CMA-ES to tune each gait separately in MuJoCo.</p>
+        <table>
+          <caption>16 simulated validation trials per joint configuration</caption>
+          <thead><tr><th scope="col">Hip</th><th scope="col">Ankle</th><th scope="col">Mean speed</th></tr></thead>
+          <tbody>
+            <tr><td>Roll + pitch</td><td>Roll</td><td>6.4 cm/s</td></tr>
+            <tr><td>Roll + pitch</td><td>Pitch</td><td>8.6 cm/s</td></tr>
+            <tr><td>Yaw + pitch</td><td>Roll</td><td>25.7 cm/s</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+    <section id="droplet-sketches" class="shape-study" aria-labelledby="drop-form">
+      <h3 id="drop-form">Why a droplet?</h3>
+      <div class="form-sequence">
+        <figure>
+          <a class="clip" data-full-film data-title="Droplet concept sketches" aria-haspopup="dialog" href="./assets/studio/droplet-concept-iterations.mp4" aria-label="Enlarge video, Droplet concept sketches">
+            <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1280" height="718" poster="./assets/studio/droplet-concept-iterations.webp" aria-label="Successive AI-generated studies of robot shells and legs" aria-describedby="droplet-concept-caption">
+              <source src="./assets/studio/droplet-concept-iterations.mp4" type="video/mp4">
+            </video>
+          </a>
+          <figcaption id="droplet-concept-caption"><strong>One continuous curve</strong>The dome and base looked disconnected in my AI sketches. I tapered the base into a single drop.</figcaption>
+        </figure>
+        <figure>
+          <a class="clip" data-full-film data-title="Droplet · From four legs to two" aria-haspopup="dialog" href="./assets/studio/droplet-turn.mp4" aria-label="Enlarge video, From four legs to two">
+            <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1152" height="648" poster="./assets/studio/droplet-turn.webp" aria-label="The upright droplet rotates into the horizontal shell of a biped" aria-describedby="drop-turn-caption">
+              <source src="./assets/studio/droplet-turn.mp4" type="video/mp4">
+            </video>
+          </a>
+          <figcaption id="drop-turn-caption"><strong>The tip became a tail</strong>I turned the drop sideways for the biped. The camera fits inside the rounded end.</figcaption>
+        </figure>
+        <figure>
+          <a class="clip" data-full-film data-title="Droplet · Interchangeable shells" aria-haspopup="dialog" href="./assets/studio/droplet-shells.mp4" aria-label="Enlarge video, Droplet shell designs">
+            <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1152" height="648" poster="./assets/studio/droplet-shells.webp" aria-label="A rotating lattice design followed by the physical lattice and mirror shells" aria-describedby="drop-shells-caption">
+              <source src="./assets/studio/droplet-shells.mp4" type="video/mp4">
+            </video>
+          </a>
+          <figcaption id="drop-shells-caption"><strong>Two magnetic shells</strong>The lattice reveals the electronics. The mirrored shell reflects the room.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <aside class="review" id="file-review" aria-labelledby="night-title">
       <div class="review-lead">

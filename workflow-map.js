@@ -1,83 +1,179 @@
-// A case changes the evidence. The five positions stay fixed for comparison.
+// The review captions paraphrase the design notes. Each beat points to the
+// corresponding drawing element and, where available, the original study.
 (() => {
   const map = document.querySelector('.design-map');
   if (!map) return;
-  const modes = document.querySelector('.map-modes');
-  const controls = map.querySelector('.step-controls');
-  const stations = [...map.querySelectorAll('[data-step]')];
-  const steps = stations.map(button => button.dataset.step);
-  const examples = {
-    overview: {
-      labels: { brief: 'Form & constraints', out: 'Propose', in: 'Challenge', sim: 'MuJoCo', test: 'Simulate & score', choose: 'What to print', build: 'Physical prototype' },
-      brief: ['Setting the brief', 'I share art and furniture references, refine the sketches with both models and set limits on parts and cost.'],
-      debate: ['Model debate', 'GPT proposes a part. Claude looks for ways it could fail. I decide what to revise and what to test.'],
-      simulation: ['Testing in simulation', 'MuJoCo scores each candidate. GPT and Claude use the results to revise the CAD and try another run.'],
-      choose: ['My decision', 'I weigh the simulated motion against the form I want and the parts I can actually build. I choose what to print.'],
-      build: ['Physical feedback', 'GPT and Claude prepare print files and assembly guides. If a part fails, I send back a photo and one line of feedback.']
+
+  const stories = {
+    icos: {
+      labels: { brief: 'One dock, 20 faces', out: 'Steel pin', in: 'Loose part', sim: 'CAD check', test: 'Bolt travel', choose: 'Two spring bolts', build: 'A stuck bolt' },
+      beats: [
+        ['brief', 'My brief', 'I wanted one leg mount that could fit any of the 20 faces on the ICOS shell.', 'icos-builds', 'See ICOS'],
+        ['gpt', 'GPT proposes', 'A steel pin could lock the leg to the shell. Pull the pin to move the leg.', 'design-revisions', 'V82'],
+        ['claude', 'Claude challenges', 'Every swap leaves a loose pin. What happens if it gets lost?', 'lock-review', 'See the lock'],
+        ['choose', 'My decision', 'I chose two printed spring bolts. Both stay attached to the leg during a swap.', 'design-revisions', 'V83'],
+        ['simulation', 'CAD check', 'Before printing, I checked how the bolts slide into the shell as the leg seats.', 'lock-review', 'Bolt motion'],
+        ['build', 'First print', 'One bolt stuck. I sent a close-up and one line of feedback.', 'bolt-test', 'See the photo'],
+        ['feedback', 'Back to CAD', 'The matching CAD view revealed the problem. The left and right bolts were reversed.', 'bolt-test', 'Compare views']
+      ]
     },
     droplet: {
       labels: { brief: 'Eight servos', out: '7 flagged', in: 'All match', sim: 'MuJoCo', test: '132 runs each', choose: 'Two legs', build: 'Bench test' },
-      brief: ['Droplet · Brief', 'I wanted a slender robot. How many legs could I give it with eight servos?', '#droplet', 'Sketches'],
-      debate: ['Droplet · File review', 'In a separate file check, Claude reported a match. GPT flagged seven files. After 43 rounds I had a test plan.', '#file-review', 'Timeline'],
-      simulation: ['Droplet · Gaits', 'I compared two, three and four legs over 132 simulated walks per design.', '#gait-comparison', 'Compare gaits'],
-      choose: ['Droplet · My decision', 'Two legs gave me four powered joints per leg and the slender profile I wanted.', '#gait-comparison', 'See the gait'],
-      build: ['Droplet · Bench test', 'I checked the joint by hand. Our team then supported the torso as the robot stepped in place.', '#bench-test', 'Bench video']
+      beats: [
+        ['brief', 'My brief', 'I wanted a slim walking robot. How many legs could I drive with eight servos?', 'droplet-sketches', 'Sketches'],
+        ['simulation', 'Gait trials', 'I ran 132 MuJoCo simulations per layout to compare four, three and two legs.', 'gait-comparison', 'Compare gaits'],
+        ['choose', 'My decision', 'I chose two legs. That gave me four powered joints per leg and the silhouette I wanted.', 'selected-gait', 'See the gait'],
+        ['shape', 'The shell', 'I turned the drop on its side. Its point became a tail, with room for a camera at the rounded end.', 'droplet-sketches', 'See the turn'],
+        ['claude', 'Claude checks', 'Before assembly I asked the models to cross-check the build files. Claude reported a match.', 'file-review', 'Timeline'],
+        ['gpt', 'GPT challenges', 'GPT flagged seven files that still differed. I asked Claude to check again.', 'file-review', 'Timeline'],
+        ['review', 'My review', 'After 43 rounds, I had a list of what to keep, what to change and what to test.', 'file-review', 'Review notes'],
+        ['build', 'Bench test', 'I checked a printed joint by hand. Our team supported the torso as the robot stepped in place.', 'bench-test', 'Bench video']
+      ]
     },
-    icos: {
-      labels: { brief: 'One dock, 20 faces', out: 'Steel pin', in: 'Loose part', sim: 'CAD check', test: 'Bolt travel', choose: 'Two spring bolts', build: 'A stuck bolt' },
-      brief: ['ICOS · Brief', 'I wanted to move a leg to any of the shell’s twenty faces without printing another body.', '#icos-builds', 'See ICOS'],
-      debate: ['ICOS · Pin review', 'GPT proposed a steel pin. Claude pointed out how easily it could get lost. I chose two printed spring bolts.', '#lock-review', 'See the lock'],
-      simulation: ['ICOS · CAD check', 'I watched the bolts slide into place in the CAD animation before printing the mount.', '#lock-review', 'Bolt motion'],
-      choose: ['ICOS · My decision', 'I chose the two-bolt design because the locking parts stay with the leg during swaps.', '#design-revisions', 'Five revisions'],
-      build: ['ICOS · First print', 'A bolt stuck. I sent a photo and a note. The matching CAD view showed the bolts were reversed.', '#bolt-test', 'Photo and CAD']
+    overview: {
+      labels: { brief: 'Form & constraints', out: 'Propose', in: 'Challenge', sim: 'MuJoCo', test: 'Simulate & score', choose: 'What to print', build: 'Physical prototype' },
+      beats: [
+        ['brief', 'My brief', 'I share visual references and set the limits on motors, parts and cost.'],
+        ['gpt', 'GPT proposes', 'GPT develops a design around those constraints and proposes how the parts could fit together.'],
+        ['claude', 'Claude challenges', 'Claude checks the proposal for failure points. I send the objections back for revision.'],
+        ['simulation', 'Simulation', 'MuJoCo scores the simulated walks. Both models use the results to revise the design.'],
+        ['choose', 'My decision', 'I weigh the motion, the silhouette and what I can build. I decide what to print.'],
+        ['build', 'Build and test', 'The models prepare print files and assembly guides. I build the robot and test the moving parts.'],
+        ['feedback', 'Back to CAD', 'When something sticks, I send a photo and a short note back for another review.']
+      ]
     }
   };
 
-  const labels = [...map.querySelectorAll('[data-label]')];
-  const heading = map.querySelector('#map-reading strong');
-  const copy = map.querySelector('#map-reading p');
-  const readout = map.querySelector('.readout');
-  let current = 'overview';
+  const modes = document.querySelector('.map-modes');
+  const controls = map.querySelector('.step-controls');
+  const playButton = controls.querySelector('.play-story');
+  const motion = document.querySelector('[data-motion-toggle]');
+  const film = document.querySelector('#film-player');
+  const stations = [...map.querySelectorAll('[data-step]')];
+  const reading = map.querySelector('#map-reading');
+  const heading = reading.querySelector('strong');
+  const copy = reading.querySelector('p');
+  const readout = controls.querySelector('.readout');
+  const track = map.querySelector('.beat-track');
+  const stationFor = beat => ({gpt: 'debate', claude: 'debate', review: 'choose', shape: 'brief', feedback: 'build'}[beat] || beat);
 
-  function select(step) {
-    map.dataset.stage = step;
+  // Keep the underlying routes visible throughout the moving highlight.
+  for (const path of map.querySelectorAll('.routes [data-wire]')) {
+    const trace = path.cloneNode(false);
+    trace.setAttribute('class', 'signal');
+    trace.setAttribute('pathLength', '1');
+    path.after(trace);
+  }
+
+  let current = 'icos';
+  let position = 0;
+  let playAll = true;
+  let autoplay = motion.dataset.motion === 'playing';
+  let visible = false;
+  let hoveringLink = false;
+  let progress;
+
+  function syncPlayback() {
+    const playing = autoplay && visible && !document.hidden && !film?.open &&
+      !hoveringLink && !reading.contains(document.activeElement);
+    map.dataset.running = String(playing);
+    reading.setAttribute('aria-live', autoplay ? 'off' : 'polite');
+    playButton.setAttribute('aria-label', autoplay ? 'Pause walkthrough' : 'Play walkthrough');
+    playButton.title = playButton.getAttribute('aria-label');
+    playButton.classList.toggle('paused', !autoplay);
+    if (playing) progress.play();
+    else progress.pause();
+  }
+
+  function show(index) {
+    const {beats} = stories[current];
+    position = (index + beats.length) % beats.length;
+    const [beat, title, text, target, caption] = beats[position];
+    const stage = stationFor(beat);
+    map.dataset.stage = stage;
+    map.dataset.beat = beat;
     for (const button of stations) {
-      button.setAttribute('aria-pressed', String(button.dataset.step === step));
+      button.setAttribute('aria-pressed', String(button.dataset.step === stage));
     }
-    const [title, text, target, caption] = examples[current][step];
+    for (const wire of map.querySelectorAll('[data-wire]')) {
+      wire.classList.toggle('active', wire.dataset.wire === beat ||
+        (beat === 'simulation' && wire.dataset.wire === 'result'));
+    }
     heading.textContent = title;
     copy.textContent = text;
     if (target) {
       const link = document.createElement('a');
-      link.href = target;
+      link.href = '#' + target;
       link.textContent = caption + ' ↓';
+      link.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') { hoveringLink = true; syncPlayback(); }
+      });
+      link.addEventListener('pointerleave', () => { hoveringLink = false; syncPlayback(); });
       copy.append(' ', link);
     }
-    readout.textContent = '0' + (steps.indexOf(step) + 1) + ' / 0' + steps.length;
+    hoveringLink = false;
+    readout.textContent = String(position + 1).padStart(2, '0') + ' / ' + String(beats.length).padStart(2, '0');
+
+    // A single browser animation is both the visible timer and the playback clock.
+    progress?.cancel();
+    const segments = Array.from({length: beats.length}, (_, i) => {
+      const segment = document.createElement('span');
+      if (i < position) segment.className = 'complete';
+      return segment;
+    });
+    track.replaceChildren(...segments);
+    const fill = segments[position].appendChild(document.createElement('i'));
+    progress = fill.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {
+      duration: Math.max(3700, text.split(' ').length * 240 + 500), fill: 'forwards'
+    });
+    progress.onfinish = event => {
+      if (event.target !== progress) return;
+      if (playAll && position === beats.length - 1) {
+        const order = Object.keys(stories);
+        changeCase(order[(order.indexOf(current) + 1) % order.length]);
+      } else show(position + 1);
+    };
+    syncPlayback();
   }
 
-  for (const button of modes.querySelectorAll('button')) {
+  function changeCase(name) {
+    current = name;
+    map.dataset.case = current;
+    for (const button of modes.querySelectorAll('[data-case]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.case === name));
+    }
+    for (const label of map.querySelectorAll('[data-label]')) {
+      label.textContent = stories[name].labels[label.dataset.label];
+    }
+    show(0);
+  }
+
+  // Manual inspection holds the selected beat until the viewer presses play.
+  function inspect(index) {
+    autoplay = false;
+    playAll = false;
+    reading.setAttribute('aria-live', 'polite');
+    show(index);
+  }
+  for (const button of modes.querySelectorAll('[data-case]')) {
     button.addEventListener('click', () => {
-      current = button.dataset.case;
-      for (const mode of modes.querySelectorAll('button')) {
-        mode.setAttribute('aria-pressed', String(mode === button));
-      }
-      map.dataset.case = current;
-      for (const label of labels) {
-        label.textContent = examples[current].labels[label.dataset.label];
-      }
-      select(map.dataset.stage);
+      playAll = false;
+      changeCase(button.dataset.case);
     });
   }
   for (const button of stations) {
-    button.addEventListener('click', () => select(button.dataset.step));
-  }
-  for (const button of controls.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      const next = steps.indexOf(map.dataset.stage) + Number(button.dataset.direction);
-      select(steps[(next + steps.length) % steps.length]);
+    button.addEventListener('click', e => {
+      const beats = stories[current].beats;
+      const speaker = e.target.closest('.model');
+      const matches = ([beat]) => speaker ? speaker.classList.contains(beat) : stationFor(beat) === button.dataset.step;
+      const next = beats.findIndex((beat, i) => i > position && matches(beat));
+      inspect(next >= 0 ? next : beats.findIndex(matches));
     });
   }
+  for (const button of controls.querySelectorAll('[data-direction]')) {
+    button.addEventListener('click', () => inspect(position + Number(button.dataset.direction)));
+  }
+  playButton.addEventListener('click', () => { autoplay = !autoplay; syncPlayback(); });
   for (const group of [modes, map.querySelector('.drawing')]) {
     group.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -90,6 +186,19 @@
       next.click();
     });
   }
-  select(map.dataset.stage);
+
+  changeCase(current);
   modes.hidden = controls.hidden = false;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .45;
+    syncPlayback();
+  }, {threshold: .45}).observe(map);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reading.addEventListener('focusin', syncPlayback);
+  reading.addEventListener('focusout', () => queueMicrotask(syncPlayback));
+  if (film) new MutationObserver(syncPlayback).observe(film, {attributes: true, attributeFilter: ['open']});
+  new MutationObserver(() => {
+    autoplay = motion.dataset.motion === 'playing';
+    syncPlayback();
+  }).observe(motion, {attributes: true, attributeFilter: ['data-motion']});
 })();
