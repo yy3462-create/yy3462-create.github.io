@@ -3,15 +3,36 @@
 <title>Robot Design in Motion | Yue Yao</title><meta name="author" content="Yue Yao"><meta name="description" content="Yue Yao’s robot design films show how she uses AI to explore robot shapes, compare gaits in MuJoCo, and revise CAD after testing printed parts.">
 <link rel="stylesheet" href="./workflow-revisions.css?v=20261114">
 <link rel="canonical" href="https://yy3462-create.github.io/robotics.html">
-<meta property="og:title" content="Robot Design in Motion | Yue Yao"><meta property="og:description" content="Watch the CAD assemblies, simulated gaits and physical bench tests."><meta property="og:type" content="website"><meta property="og:url" content="https://yy3462-create.github.io/robotics.html"><meta property="og:image" content="https://yy3462-create.github.io/assets/studio/icos-4332-cad.webp">
-<link rel="stylesheet" href="./styles.css?v=20260914-candidate"><link rel="stylesheet" href="./studio.css?v=20261114-stills">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><script src="./motion.js?v=20261114-inline" defer></script>
-</head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
+<meta property="og:title" content="Robot Design in Motion | Yue Yao"><meta property="og:description" content="Watch Becoming, a short film about building a biped, and explore CAD assemblies, simulated gaits and bench tests."><meta property="og:type" content="website"><meta property="og:url" content="https://yy3462-create.github.io/robotics.html"><meta property="og:image" content="https://yy3462-create.github.io/assets/studio/becoming-poster.webp">
+<link rel="stylesheet" href="./styles.css?v=20260914-candidate"><link rel="stylesheet" href="./studio.css?v=art-and-becoming">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><script src="./motion.js?v=becoming" defer></script>
+</head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Writing</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
 
 <main id="main" class="wrap studio-page"><div class="studio-mast">
 <a class="text-link" href="./#robot-design">← Back to projects</a>
 <h1>Robot Design in Motion</h1><p>Watch Droplet take shape, compare simulated gaits, and see what happens when the first printed parts meet on the workbench.</p>
-<div class="studio-controls"><nav aria-label="Films by project" class="studio-index"><a href="#icos-builds">ICOS builds</a><a href="#ai-cad-workflow">AI design workflow</a><a href="#droplet">Robotics Studio · Droplet</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden>Pause motion</button></div></div>
+<div class="studio-controls"><nav aria-label="Films by project" class="studio-index"><a href="#becoming">Becoming</a><a href="#icos-builds">ICOS builds</a><a href="#ai-cad-workflow">AI design workflow</a><a href="#droplet">Robotics Studio · Droplet</a></nav><button type="button" class="motion-toggle" data-motion-toggle hidden>Pause motion</button></div></div>
+<article id="becoming" class="studio-project film-feature" aria-labelledby="becoming-title">
+  <a class="film-preview" data-full-film href="./assets/studio/becoming-1080p.mp4" aria-label="Watch Becoming, the full 3 minute 24 second film">
+    <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1280" height="720" poster="./assets/studio/becoming-poster.webp" aria-label="Silent preview of the biped switching between lattice and mirrored shells">
+      <source src="./assets/studio/becoming-preview.mp4" type="video/mp4">
+    </video>
+  </a>
+  <div class="film-details">
+    <p class="studio-kicker">Robotics Studio · Short film</p>
+    <h2 id="becoming-title" class="studio-title">Becoming</h2>
+    <p>When I asked my robot to walk straight, it turned 47° in four seconds. <i>Becoming</i> follows the biped from early sketches and gait simulations to the tests that helped me correct its course.</p>
+    <p class="film-credits">Concept &amp; robot design by Yue Yao<br>Photography by Keely Huang</p>
+    <a class="film-play" data-full-film href="./assets/studio/becoming-1080p.mp4">Watch full film · 3:24</a>
+  </div>
+</article>
+<dialog id="film-player" aria-labelledby="film-player-title">
+  <form method="dialog">
+    <strong id="film-player-title">Becoming</strong>
+    <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+  </form>
+  <video controls playsinline preload="none" aria-label="Becoming, full film by Yue Yao"></video>
+</dialog>
 <article id="icos-builds" class="studio-project" aria-labelledby="icos-builds-title">
   <p class="studio-kicker">Embodied AI · Modular Robot Hardware</p>
   <h2 id="icos-builds-title" class="studio-title">ICOS: Four Robots, One Shell</h2>

@@ -1,9 +1,10 @@
 (() => {
-  const videos = Array.from(document.querySelectorAll('video'));
+  const videos = Array.from(document.querySelectorAll('video[loop]'));
   const buttons = Array.from(document.querySelectorAll('[data-motion-toggle]'));
   if (!videos.length || !buttons.length) return;
 
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const player = document.querySelector('#film-player');
   const key = 'portfolio-motion';
   const visible = new Set();
   const pausedByViewer = new Set();
@@ -11,8 +12,12 @@
   try { choice = sessionStorage.getItem(key); } catch {}
   let enabled = choice === null ? !preference.matches : choice === 'play';
 
+  function shouldPreview(video) {
+    return enabled && !document.hidden && !player?.open && visible.has(video);
+  }
+
   function sync(video) {
-    if (document.hidden || !visible.has(video) || !enabled) {
+    if (!shouldPreview(video)) {
       video.pause();
     } else if (!pausedByViewer.has(video) && video.paused) {
       // A browser may reserve playback for an explicit gesture.
@@ -39,7 +44,7 @@
   for (const video of videos) {
     video.muted = true;
     video.addEventListener('pause', () => {
-      if (video.paused && enabled && !document.hidden && visible.has(video)) {
+      if (video.paused && shouldPreview(video)) {
         pausedByViewer.add(video);
       }
     });
@@ -56,6 +61,27 @@
     updateButton();
   }
   buttons.forEach(button => button.addEventListener('click', toggleMotion));
+
+  if (player && typeof player.showModal === 'function') {
+    const film = player.querySelector('video');
+    for (const link of document.querySelectorAll('[data-full-film]')) {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        player.showModal();
+        videos.forEach(sync);
+        film.src = link.href;
+        // The native controls remain available if the browser blocks playback.
+        film.play().catch(() => {});
+      });
+    }
+    player.addEventListener('close', () => {
+      film.pause();
+      film.removeAttribute('src');
+      film.load();
+      videos.forEach(sync);
+    });
+  }
 
   preference.addEventListener('change', () => {
     if (choice !== null) return;
