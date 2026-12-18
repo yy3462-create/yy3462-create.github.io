@@ -30,16 +30,6 @@
       cursor: pointer;
     }
     #sound:hover { text-decoration: underline; }
-    .credits {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 28px;
-      padding: 14px 0 20px;
-      border-bottom: 1px solid var(--divider);
-      font-size: .87rem;
-      line-height: 1.55;
-    }
-    .credits strong { color: var(--pine); }
     /* Keep the native playback controls in view on shorter laptop screens. */
     @media (min-width: 961px) and (max-height: 920px) {
       .wrap { max-width: max(840px, calc((100svh - 224px) * 16 / 9)); }
@@ -47,8 +37,7 @@
       .workflow-intro { margin-bottom: 18px; }
     }
     @media (max-width: 570px) {
-      .film-meta, .credits { font-size: .81rem; }
-      .credits { flex-direction: column; }
+      .film-meta { font-size: .81rem; }
     }
   </style>
 </head>
@@ -68,10 +57,6 @@
              poster="./assets/studio/becoming-reflections.webp" src="./assets/studio/becoming-1080p.mp4">
         <a href="./assets/studio/becoming-1080p.mp4">Watch Becoming (MP4)</a>
       </video>
-      <figcaption class="credits">
-        <span>Concept and robot design by <strong>Yue Yao</strong></span>
-        <span>Photography by <strong>Keely Huang</strong></span>
-      </figcaption>
     </figure>
   </main>
   <footer class="site-footer wrap"><span>© 2026 Yue Yao</span><a href="./#work">Return to portfolio ↑</a></footer>
