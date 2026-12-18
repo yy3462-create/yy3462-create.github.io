@@ -11,7 +11,16 @@
 .assembly-films figcaption { margin: 6px 0 0; padding: 0; }
 .assembly-films figcaption a { color: var(--ink); font-weight: 600; }
 .assembly-films a:hover, .gait-comparison a:hover { text-decoration: underline; }
-#codesign { display: block; }
+.project-gallery .icos-cover { object-position: 50% 20%; }
+#codesign { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 clamp(20px, 4vw, 52px); }
+#codesign > .project-links, .gait-comparison { grid-column: 1 / -1; }
+#codesign > .project-links { margin-top: 0; }
+.icos-prototype img { display: block; width: 100%; height: auto; }
+.icos-prototype figcaption { margin-top: 6px; }
+@media (max-width: 800px) {
+  #codesign { grid-template-columns: minmax(0, 1fr); }
+  .icos-prototype { width: min(100%, 480px); margin-inline: auto; }
+}
 .codesign-text { max-width: 82ch; }
 .gait-comparison {
   display: grid;

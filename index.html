@@ -58,7 +58,7 @@
 <link rel="stylesheet" href="./styles.css?v=20261130-case-catalog">
 <link rel="stylesheet" href="./epa-update.css?v=20261113">
 <link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./featured-robotics.css?v=20261114">
+<link rel="stylesheet" href="./featured-robotics.css?v=icos-hardware">
 <script src="./motion.js?v=becoming" defer></script>
 </head>
 <body>
@@ -88,15 +88,15 @@
       <span class="gallery-caption"><strong>Robot Design in Motion</strong><span>Mechanical design and assembly</span></span>
     </a>
     <a href="./robotics.html#becoming">
-      <img src="./assets/studio/becoming-poster.webp" width="1440" height="810" alt="A white biped with a black lattice shell, photographed against a pale blue background" decoding="async">
+      <img src="./assets/studio/becoming-reflections.webp" width="1440" height="810" alt="Close-up of Droplet’s black lattice shell against colorful reflections in the film Becoming" decoding="async">
       <span class="gallery-caption"><strong>Becoming</strong><span>Droplet · Short film, 3:24</span></span>
     </a>
     <a href="./robotics.html#ai-cad-workflow">
-      <img src="./assets/studio/homepage-droplet-concept.webp" width="800" height="450" alt="Silver domed robot concept on two articulated legs" decoding="async">
-      <span class="gallery-caption"><strong>AI Design Workflow</strong><span>Droplet concept study</span></span>
+      <img src="./assets/studio/workflow-hinge.webp" width="1008" height="588" alt="A red hinge pin aligns with the servo in a robot leg CAD assembly" decoding="async">
+      <span class="gallery-caption"><strong>AI Design Workflow</strong><span>CAD review with GPT and Claude</span></span>
     </a>
     <a href="#codesign">
-      <img src="./assets/icos-locomotion-poster.jpg" width="960" height="540" alt="Three-legged abstract robot in mid-stride on a simulated floor" decoding="async">
+      <img class="icos-cover" src="./assets/studio/icos-floor-test.webp" width="1248" height="780" alt="Four black legs extend from the white ICOS body during a test on orange carpet" decoding="async">
       <span class="gallery-caption"><strong>Locomotion Selects for Symmetry</strong><span>Evolutionary robot co-design</span></span>
     </a>
     <a href="#character-studies">
@@ -156,9 +156,15 @@
     <span class="project-kicker">EMBODIED AI / ROBOT CO-DESIGN</span>
     <h3 id="codesign-title">Locomotion Selects for Symmetry</h3>
     <p class="project-authors">Jiong Lin · <strong>Yue Yao</strong> · Hod Lipson<br><span><a class="institution-link" href="https://www.creativemachineslab.com/" target="_blank" rel="noopener noreferrer">Creative Machines Lab</a>, Columbia University</span></p>
-    <p>How does the arrangement of a robot’s legs shape the gait it learns? We explored 18 configurations on an icosahedral body. The two replays show an abstract tripod from the study and a later simulation based on the modular shell and legs designed for fabrication.</p>
+    <p>How does the arrangement of a robot’s legs shape the gait it learns? We studied 18 configurations in simulation. The ICOS prototype shows how four legs attach to different faces of the same icosahedral body.</p>
     <p class="recognition">IROS 2026 Workshop · Accepted</p>
   </div>
+  <figure class="icos-prototype">
+    <a class="figure-link" href="./assets/studio/icos-standing.webp" target="_blank" rel="noopener" aria-label="Enlarge the photograph of the four-legged ICOS prototype">
+      <img src="./assets/studio/icos-standing.webp" width="1440" height="1080" loading="lazy" alt="Standing ICOS prototype with four articulated legs attached to a 3D-printed shell">
+    </a>
+    <figcaption>ICOS · Four-legged prototype</figcaption>
+  </figure>
   <div class="gait-comparison">
     <figure>
       <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/icos-locomotion-poster.jpg" width="960" height="540" aria-label="A3a tripod simulation replay" aria-describedby="simulation-caption"><source src="./assets/icos-locomotion.mp4" type="video/mp4"><a href="./assets/icos-locomotion.mp4">Watch the abstract tripod gait</a></video>
