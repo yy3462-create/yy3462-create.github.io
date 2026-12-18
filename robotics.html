@@ -5,9 +5,10 @@
 <meta property="og:title" content="AI Design Workflow for Robotics | Yue Yao"><meta property="og:description" content="How Yue Yao uses GPT, Claude and MuJoCo to design a biped and a modular robot, then tests the printed parts."><meta property="og:type" content="website"><meta property="og:url" content="https://yy3462-create.github.io/robotics.html"><meta property="og:image" content="https://yy3462-create.github.io/assets/studio/becoming-poster.webp">
 <meta property="og:image:alt" content="Droplet, a printed biped with a black lattice shell">
 <link rel="stylesheet" href="./styles.css?v=20260914-candidate"><link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./workflow-revisions.css?v=pin-review">
+<link rel="stylesheet" href="./workflow-revisions.css?v=icos-3d-1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><script src="./motion.js?v=design-loop-2" defer></script>
-<script src="./workflow-map.js?v=pin-review" defer></script>
+<script src="./workflow-map.js?v=icos-3d-1" defer></script>
+<script src="./icos-replay.js?v=icos-3d-1" defer></script>
 </head><body id="ai-cad-workflow"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Writing</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
 
 <main id="main" class="wrap workflow">
@@ -362,18 +363,6 @@
       </figure>
       </div>
     </section>
-    <section class="sequence diagnosis" id="bolt-test" aria-labelledby="diagnosis-title">
-      <p class="eyebrow">October 6 &nbsp; / &nbsp; First assembly</p>
-      <h3 id="diagnosis-title">When the first bolt stuck</h3>
-      <div class="pair">
-        <figure><img src="./assets/studio/icos-dock-print.webp" width="824" height="460" alt="The printed bolt caught inside its slot" loading="lazy">
-          <figcaption><strong>My feedback</strong> “It’s stuck — the bolt won’t pop out.”</figcaption>
-        </figure>
-        <figure><img src="./assets/studio/icos-dock-cad.webp" width="824" height="463" alt="The same slot in CAD with the bolt highlighted in red" loading="lazy">
-          <figcaption><strong>Matching CAD view</strong> The left and right bolts were reversed.</figcaption>
-        </figure>
-      </div>
-    </section>
     <section class="sequence" aria-labelledby="icos-inside">
       <h3 id="icos-inside">One electronics tray, four leg layouts</h3>
       <div class="pair systems">
@@ -385,14 +374,52 @@
         </a>
         <figcaption id="tray-caption"><strong>Electronics tray</strong> I checked cable access in CAD before fitting the Raspberry Pi.</figcaption>
       </figure>
-        <figure>
-        <a class="clip" data-full-film data-title="ICOS · Shared shell simulation" aria-haspopup="dialog" href="./assets/studio/icos-shared-shell-simulation.mp4" aria-label="Enlarge video, ICOS · Shared shell simulation">
-          <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="800" height="450" poster="./assets/studio/icos-shared-shell-simulation.webp" aria-label="One asymmetric ICOS gait in simulation" aria-describedby="icos-shared-caption">
-            <source src="./assets/studio/icos-shared-shell-simulation.mp4" type="video/mp4">
-          </video>
-        </a>
-        <figcaption id="icos-shared-caption"><strong>Leg layouts</strong> One asymmetric gait in simulation. <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">Compare all four ↗</a></figcaption>
-      </figure>
+        <figure class="icos-player" id="leg-layouts">
+          <div class="replay-widget" role="group" aria-label="Interactive ICOS gait replay" hidden>
+            <div class="layout-options" role="group" aria-label="Leg layout">
+              <button type="button" data-layout="champ" aria-pressed="false">Champion</button>
+              <button type="button" data-layout="inner" aria-pressed="false">Inner</button>
+              <button type="button" data-layout="diag" aria-pressed="true">Diagonal</button>
+              <button type="button" data-layout="side" aria-pressed="false">Same side</button>
+            </div>
+            <div class="replay-stage">
+              <canvas class="walk-view" tabindex="0" aria-label="ICOS simulation. Drag or use arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
+              <div class="walk-stat"><span>From start</span><output aria-live="off">0.00 m</output></div>
+              <button type="button" class="route-view" aria-label="Full route" aria-pressed="false" title="Toggle full route">
+                <svg viewBox="0 0 120 40" aria-hidden="true">
+                  <path class="path-ahead"/><path class="path-covered"/><circle r="3.5"/>
+                </svg>
+                <span>Full route</span>
+              </button>
+              <div class="orbit-tools">
+                <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera">
+                  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="walk-controls">
+              <button type="button" class="walk-toggle" aria-label="Pause simulation">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path class="pause-icon" d="M4 2h3.5v14H4zM10.5 2H14v14h-3.5z"/>
+                  <path class="play-icon" d="M4 2 16 9 4 16Z"/>
+                </svg>
+              </button>
+              <input type="range" aria-label="Simulation time in seconds" min="0" max="20" step="0.1" value="0">
+              <output class="walk-time" aria-live="off">0.0 / 20 s</output>
+              <select class="walk-speed" aria-label="Playback speed">
+                <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+              </select>
+            </div>
+          </div>
+          <a class="clip walk-backup" data-full-film data-title="ICOS · Diagonal gait" aria-haspopup="dialog" href="./assets/studio/icos-shared-shell-simulation.mp4" aria-label="Enlarge video, ICOS diagonal gait">
+            <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="800" height="450" poster="./assets/studio/icos-shared-shell-simulation.webp" aria-label="Recorded ICOS simulation with diagonal legs" aria-describedby="icos-shared-caption">
+              <source src="./assets/studio/icos-shared-shell-simulation.mp4" type="video/mp4">
+            </video>
+          </a>
+          <figcaption id="icos-shared-caption"><strong>Leg layouts · Simulation</strong> <span class="walk-help">Diagonal gait.</span> <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">Compare all four ↗</a></figcaption>
+        </figure>
       </div>
     </section>
   </article>

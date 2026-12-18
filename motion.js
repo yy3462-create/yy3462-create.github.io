@@ -93,6 +93,7 @@
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         title.textContent = link.dataset.title || defaultTitle;
+        player.classList.toggle('portrait-film', link.hasAttribute('data-portrait'));
         player.showModal();
         videos.forEach(sync);
         film.src = link.href;

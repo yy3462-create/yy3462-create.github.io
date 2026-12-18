@@ -58,8 +58,8 @@
 <link rel="stylesheet" href="./styles.css?v=20261130-case-catalog">
 <link rel="stylesheet" href="./epa-update.css?v=20261113">
 <link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./featured-robotics.css?v=icos-views">
-<script src="./motion.js?v=design-loop-2" defer></script>
+<link rel="stylesheet" href="./featured-robotics.css?v=three-trials">
+<script src="./motion.js?v=three-trials" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -83,9 +83,9 @@
       <img src="./assets/retracing.jpg" width="1555" height="839" alt="Performer and robot on the mirrored stage during the filming of ReTracing" decoding="async">
       <span class="gallery-caption"><strong>ReTracing</strong><span>Human–robot performance</span></span>
     </a>
-    <a href="#robot-design">
+    <a href="#sim-to-real">
       <img class="shell-studies" src="./assets/studio/icos-cad-shells.webp" width="1546" height="470" alt="Three CAD views of the ICOS shell with reflected faces highlighted in red and blue" decoding="async">
-      <span class="gallery-caption"><strong>Robot Design in Motion</strong><span>Mechanical design and assembly</span></span>
+      <span class="gallery-caption"><strong>Robot Design in Motion</strong><span>Sim-to-real · Three ICOS trials</span></span>
     </a>
     <a data-full-film href="./assets/studio/becoming-1080p.mp4" aria-haspopup="dialog" aria-controls="film-player">
       <img src="./assets/studio/becoming-reflections.webp" width="1440" height="810" alt="Close-up of Droplet’s black lattice shell against colorful reflections in the film Becoming" decoding="async">
@@ -96,7 +96,7 @@
       <span class="gallery-caption"><strong>AI Design Workflow</strong><span>Droplet and ICOS · From sketch to build</span></span>
     </a>
     <a href="#codesign">
-      <img class="icos-cover" src="./assets/studio/icos-floor-test.webp" width="1248" height="780" alt="Four black legs extend from the white ICOS body during a test on orange carpet" decoding="async">
+      <span class="icos-cover"><img src="./assets/studio/icos-standing.webp" width="1440" height="1080" alt="The four-legged ICOS prototype standing on a white tabletop" decoding="async"></span>
       <span class="gallery-caption"><strong>Locomotion Selects for Symmetry</strong><span>Evolutionary robot co-design</span></span>
     </a>
     <a href="#character-studies">
@@ -118,7 +118,7 @@
     <strong id="film-player-title">Becoming</strong>
     <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
   </form>
-  <video controls playsinline preload="none" aria-label="Becoming, full film by Yue Yao"></video>
+  <video controls playsinline preload="none" aria-labelledby="film-player-title"></video>
 </dialog>
 <section id="about" class="about-layout wrap" aria-labelledby="about-heading"><div class="about-main"><h2 id="about-heading" class="ruled-heading">About</h2><p>I am an <strong>M.B.A. candidate at Columbia University</strong>, focusing on <strong>Data Science and Artificial Intelligence</strong>. My research spans <strong>robotic co-design, human–robot interaction, and algorithmic accountability</strong>. My background in art history and visual culture at the University of Oxford and the University of British Columbia informs my work on creative robotics and cultural analytics.</p><p>At <strong>Columbia University’s <a class="institution-link" href="https://www.creativemachineslab.com/" target="_blank" rel="noopener noreferrer">Creative Machines Lab</a></strong>, I contribute to research in creative robotics and embodied AI. As a <strong>Data and AI Fellow</strong> in the <strong>United Nations Executive Office of the Secretary-General (EOSG)</strong>, I support data and AI workflows for the <a class="institution-link" href="https://crafd.io/" target="_blank" rel="noopener noreferrer">Complex Risk Analytics Fund (CRAF’d)</a>. My work connects computational methods with questions of culture, governance, and human experience.</p>
 <details class="biography"><summary><span>Biography</span><span class="details-indicator" aria-hidden="true"></span></summary><div class="biography-body"><p>My path began with art history: a B.A. (Honours) at the University of British Columbia, followed by an M.St. in History of Art and Visual Culture at the University of Oxford. I later worked in banking and management research before pursuing an M.B.A. at Columbia Business School.</p><p>At Shanghai Pudong Development Bank, I worked on policy frameworks and data-supported workforce planning. At CEIBS, I contributed to business cases and white-paper research on entrepreneurship and internationalization. That experience continues to inform my research on AI, institutions, and technology governance.</p></div></details></div>
@@ -132,31 +132,68 @@
 <figure><a class="figure-link" href="./assets/retracing-framework.png" target="_blank" rel="noopener" aria-label="Enlarge ReTracing language-to-motion pipeline"><img class="process-diagram" src="./assets/retracing-framework.png" width="1582" height="454" alt="Literary prompts enter a language model, guide human and robot actions, and become motion archives through spatial tracking." loading="lazy"></a><figcaption>From literary prompts to shared movement and spatial traces. <a href="https://ellywang66.github.io/ReTracing/" target="_blank" rel="noopener noreferrer">ReTracing project</a></figcaption></figure>
 </div>
 </article>
-<article id="robot-design" class="studio-feature" aria-labelledby="robot-design-title">
-  <figure>
-    <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-spring-bolt-dock.webp" width="1280" height="642" aria-label="Two spring bolts engaging as an ICOS leg docks in the shell" aria-describedby="build-preview-caption"><source src="./assets/studio/icos-spring-bolt-dock.mp4" type="video/mp4"><a href="./assets/studio/icos-spring-bolt-dock.mp4">Watch the ICOS leg dock</a></video>
-    <figcaption id="build-preview-caption"><strong>Fitting a leg to the shell.</strong> Two printed spring bolts lock the leg in place in the V83 CAD assembly.</figcaption>
-  </figure>
-  <div>
-    <p class="studio-kicker">Embodied AI · Mechanical design</p>
-    <h3 id="robot-design-title">Robot Design in Motion</h3>
-    <p>How do you attach a leg to any of the <a class="institution-link" href="./assets/studio/icos-cad-annotated.webp" target="_blank" rel="noopener" aria-label="20 faces of an ICOS robot, view the full shell and servo mount diagram">20 faces of an ICOS robot</a>? When GPT suggested a steel pin, Claude flagged the extra loose part. I chose two printed spring bolts that stay with the leg.</p>
-    <div class="project-links"><a data-full-film href="./assets/studio/becoming-1080p.mp4" aria-haspopup="dialog" aria-controls="film-player">Watch Becoming · 3:24 <span aria-hidden="true">▶</span></a><a href="./robotics.html#lock-review">Why I dropped the pin <span aria-hidden="true">→</span></a><a href="./robotics.html">Explore the AI design workflow <span aria-hidden="true">→</span></a></div>
+<article id="robot-design" class="trial-study" aria-labelledby="robot-design-title">
+  <header id="sim-to-real">
+    <div>
+      <p class="studio-kicker">ICOS · Sim-to-real</p>
+      <h3 class="studio-title" id="robot-design-title">Robot Design in Motion</h3>
+    </div>
+    <button type="button" class="motion-toggle" data-motion-toggle hidden>Pause motion</button>
+  </header>
+  <p>Each robot runs the same walking policy on carpet (top) and in MuJoCo (bottom). Watch how the feet land and the body turns.</p>
+  <div class="trial-grid">
+    <figure>
+      <a data-full-film data-portrait data-title="Robot 1 · Sim-to-real" href="./assets/icos/trial-1.mp4" aria-label="Enlarge Robot 1 comparison" aria-haspopup="dialog" aria-controls="film-player">
+        <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="1088" poster="./assets/icos/trial-1.jpg" aria-label="Robot 1 on carpet above the same policy in MuJoCo">
+          <source src="./assets/icos/trial-1.mp4" type="video/mp4">
+        </video>
+      </a>
+      <figcaption><strong>Robot 1 · 3–3–3–3</strong><span>Training goal · Forward progress</span></figcaption>
+    </figure>
+    <figure>
+      <a data-full-film data-portrait data-title="Robot 5 · Sim-to-real" href="./assets/icos/trial-5.mp4" aria-label="Enlarge Robot 5 comparison" aria-haspopup="dialog" aria-controls="film-player">
+        <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="1088" poster="./assets/icos/trial-5.jpg" aria-label="Robot 5 on carpet above the same policy in MuJoCo">
+          <source src="./assets/icos/trial-5.mp4" type="video/mp4">
+        </video>
+      </a>
+      <figcaption><strong>Robot 5 · 4–3–3–2</strong><span>Training goal · Net displacement</span></figcaption>
+    </figure>
+    <figure>
+      <a data-full-film data-portrait data-title="Robot 6 · Sim-to-real" href="./assets/icos/trial-6.mp4" aria-label="Enlarge Robot 6 comparison" aria-haspopup="dialog" aria-controls="film-player">
+        <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="1088" poster="./assets/icos/trial-6.jpg" aria-label="Robot 6 on carpet above the same policy in MuJoCo">
+          <source src="./assets/icos/trial-6.mp4" type="video/mp4">
+        </video>
+      </a>
+      <figcaption><strong>Robot 6 · 4–3–3–2</strong><span>Training goal · Forward progress</span></figcaption>
+    </figure>
   </div>
-  <div class="assembly-films" aria-label="Assembly films">
-    <figure>
-      <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/workflow-leg.webp" width="1026" height="880" aria-label="Exploded CAD assembly sequence for a Droplet leg"><source src="./assets/studio/workflow-leg.mp4" type="video/mp4"><a href="./assets/studio/workflow-leg.mp4">Watch the leg assembly</a></video>
-      <figcaption><a href="./robotics.html#droplet-leg-assembly">Droplet · Leg assembly →</a></figcaption>
-    </figure>
-    <figure>
-      <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/workflow-tray.webp" width="1026" height="776" aria-label="Assembly sequence of the ICOS electronics tray"><source src="./assets/studio/workflow-tray.mp4" type="video/mp4"><a href="./assets/studio/workflow-tray.mp4">Watch the electronics tray assembly</a></video>
-      <figcaption><a href="./robotics.html#icos-inside">ICOS · Electronics tray →</a></figcaption>
-    </figure>
-    <figure>
-      <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-4332-cad.webp" width="960" height="540" aria-label="Rotation of the complete 4332 ICOS CAD assembly"><source src="./assets/studio/icos-4332-cad.mp4" type="video/mp4"><a href="./assets/studio/icos-4332-cad.mp4">Watch the complete assembly</a></video>
-      <figcaption><a href="./robotics.html#icos-builds">ICOS · Complete 4332 assembly →</a></figcaption>
-    </figure>
+  <p class="trial-note">The numbers show joints per leg. Both cameras follow the robot, so screen position alone can’t tell you how far it walked.</p>
+  <div class="trial-links">
+    <a href="./robotics.html#leg-layouts">Explore four leg layouts in 3D →</a>
+    <a href="./assets/studio/icos-cad-annotated.webp" target="_blank" rel="noopener">Shell geometry ↗</a>
+    <a href="./robotics.html#icos-builds">How the legs attach →</a>
   </div>
+  <details>
+    <summary>Design &amp; assembly films</summary>
+    <div class="assembly-films" aria-label="Assembly films">
+      <figure>
+        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/workflow-leg.webp" width="1026" height="880" aria-label="Exploded CAD assembly sequence for a Droplet leg"><source src="./assets/studio/workflow-leg.mp4" type="video/mp4"><a href="./assets/studio/workflow-leg.mp4">Watch the leg assembly</a></video>
+        <figcaption><a href="./robotics.html#droplet-leg-assembly">Droplet · Leg assembly →</a></figcaption>
+      </figure>
+      <figure>
+        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-spring-bolt-dock.webp" width="1280" height="642" aria-label="Two spring bolts engaging as an ICOS leg docks in the shell" aria-describedby="build-preview-caption"><source src="./assets/studio/icos-spring-bolt-dock.mp4" type="video/mp4"><a href="./assets/studio/icos-spring-bolt-dock.mp4">Watch the ICOS leg dock</a></video>
+        <figcaption id="build-preview-caption"><a href="./robotics.html#lock-review">ICOS · Leg dock →</a></figcaption>
+      </figure>
+      <figure>
+        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/workflow-tray.webp" width="1026" height="776" aria-label="Assembly sequence of the ICOS electronics tray"><source src="./assets/studio/workflow-tray.mp4" type="video/mp4"><a href="./assets/studio/workflow-tray.mp4">Watch the electronics tray assembly</a></video>
+        <figcaption><a href="./robotics.html#icos-inside">ICOS · Electronics tray →</a></figcaption>
+      </figure>
+      <figure>
+        <video loop disablepictureinpicture disableremoteplayback muted playsinline preload="none" poster="./assets/studio/icos-4332-cad.webp" width="960" height="540" aria-label="Rotation of the complete 4332 ICOS CAD assembly"><source src="./assets/studio/icos-4332-cad.mp4" type="video/mp4"><a href="./assets/studio/icos-4332-cad.mp4">Watch the complete assembly</a></video>
+        <figcaption><a href="./robotics.html#icos-builds">ICOS · Full assembly →</a></figcaption>
+      </figure>
+    </div>
+  </details>
 </article>
 <article id="codesign" class="simulation-project" aria-labelledby="codesign-title">
   <div class="codesign-text">

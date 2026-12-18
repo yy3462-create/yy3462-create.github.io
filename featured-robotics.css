@@ -1,17 +1,26 @@
-#robot-design > .assembly-films {
+#robot-design .assembly-films {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
   padding: clamp(14px, 2vw, 22px);
   border-top: 1px solid #c9d4cd;
   background: #fafbf9;
 }
-.assembly-films video { aspect-ratio: 16 / 10; }
-.assembly-films figcaption { margin: 6px 0 0; padding: 0; }
+.assembly-films video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #f0f2f1; display: block; }
+.assembly-films figcaption { margin: 6px 0 0; padding: 0; font-size: .8rem; line-height: 1.45; }
 .assembly-films figcaption a { color: var(--ink); font-weight: 600; }
 .assembly-films a:hover, .gait-comparison a:hover { text-decoration: underline; }
-.project-gallery .icos-cover { object-position: 50% 20%; }
+.project-gallery .icos-cover {
+  display: block;
+  aspect-ratio: 12 / 7;
+  background: linear-gradient(115deg, #f0f1f2, #e2dbcb);
+}
+.icos-cover img {
+  object-fit: contain;
+  background: transparent;
+  mask-image: linear-gradient(90deg, transparent 11%, black 15%, black 85%, transparent 89%);
+}
 .project-gallery .shell-studies { object-fit: contain; background: #fff; filter: brightness(.965); }
 .project-gallery [data-full-film] .gallery-caption::after {
   content: "";
@@ -63,5 +72,45 @@ html:has(#film-player[open]) { overflow: hidden; }
 .gait-comparison figcaption strong { display: block; color: var(--ink); }
 .gait-comparison figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 670px) {
-  #robot-design > .assembly-films, .gait-comparison { grid-template-columns: 1fr; }
+  #robot-design .assembly-films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gait-comparison { grid-template-columns: 1fr; }
+}
+
+/* Each comparison is a single synchronized film. */
+.trial-study {
+  padding: clamp(18px, 2.2vw, 30px);
+  margin-bottom: 24px;
+  background: #f6f8f7;
+  border: 1px solid #d6dfdb;
+}
+.trial-study header, .trial-links { display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap; }
+.trial-study header { justify-content: space-between; }
+.trial-study .studio-title { margin: .25rem 0 0; }
+.trial-study > p { margin: 10px 0 20px; font-size: .95rem; line-height: 1.55; }
+.trial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.trial-grid figure { position: relative; }
+.trial-grid a::after { content: ""; position: absolute; inset: 0; }
+.trial-grid a:is(:hover, :focus-visible) + figcaption strong { text-decoration: underline; text-underline-offset: 3px; }
+.trial-grid a, .trial-grid video { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.trial-grid video { aspect-ratio: 15/17; pointer-events: none; background: #e4e7e5; }
+.trial-grid figcaption { margin: 11px 0 0; line-height: 1.5; }
+.trial-grid figcaption strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.trial-grid figcaption strong::after { content: "↗" / ""; float: right; color: #41605c; font-weight: 400; }
+.trial-grid figcaption span, .trial-study > .trial-note { font-size: .83rem; color: #53605e; }
+.trial-study > .trial-note { margin: 18px 0 12px; }
+.trial-links, .trial-study summary { font-size: .88rem; font-weight: 550; color: #224e48; }
+.trial-links a:hover, .trial-study summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.trial-study details { margin-top: 18px; border-top: 1px solid #cbd6d2; }
+.trial-study summary { cursor: pointer; padding-top: 14px; }
+.trial-study details[open] summary { padding-bottom: 14px; }
+#film-player.portrait-film { width: min(94vw, calc((90dvh - 58px) * 15 / 17)); }
+#film-player.portrait-film video { aspect-ratio: 15/17; }
+@media (max-width: 670px) {
+  .trial-grid { grid-template-columns: 1fr; gap: 22px; }
+  .trial-study header { position: relative; }
+  .trial-study .motion-toggle { position: absolute; right: 0; top: -6px; font-size: .74rem; padding: 5px 8px; }
+  .trial-study .studio-kicker { font-size: .63rem; letter-spacing: .055em; }
+  .trial-study .studio-title { padding-top: 10px; }
+  .trial-study .studio-title { font-size: 1.42rem; }
+  .trial-links { flex-direction: column; align-items: flex-start; }
 }
