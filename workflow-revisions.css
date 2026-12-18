@@ -347,7 +347,7 @@ html:has(#film-player[open]) { overflow: hidden; }
 .case img, .clip, .clip video { display: block; width: 100%; height: auto; }
 .clip { cursor: zoom-in; background: #f4f6f5; }
 .clip video { pointer-events: none; object-fit: contain; }
-.case figcaption, .film-copy p, .dock-revisions p { font-size: .87rem; line-height: 1.55; text-wrap: pretty; }
+.case figcaption, .film-copy p { font-size: .87rem; line-height: 1.55; text-wrap: pretty; }
 .case figcaption { margin: 11px 0 0; color: #485252; }
 .case figcaption strong { color: var(--pine); display: block; font-size: 1rem; margin-bottom: 2px; letter-spacing: -.014em; }
 .detail-link { text-decoration: underline; text-decoration-color: #95aeab; text-underline-offset: 3px; color: var(--teal); }
@@ -435,10 +435,6 @@ html:has(#film-player[open]) { overflow: hidden; }
 .film-copy .film-play { margin: 0; }
 #becoming .clip { cursor: pointer; }
 
-.dock-revisions { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(12px, 1.6vw, 22px); }
-.dock-revisions small { display: inline-block; margin: 12px 8px 2px 0; }
-.dock-revisions strong { font-size: .92rem; letter-spacing: -.017em; }
-.dock-revisions li:last-child img { outline: 2px solid var(--teal); outline-offset: -2px; }
 .decision { margin-top: var(--space); grid-template-columns: 1fr 1.45fr; }
 .decision dl { margin: 20px 0 0; }
 .decision dl div { display: grid; grid-template-columns: 5.4rem 1fr; gap: 6px; border-top: 1px solid var(--divider); padding-block: 12px; font-size: .94rem; line-height: 1.55; }
@@ -459,7 +455,6 @@ html:has(#film-player[open]) { overflow: hidden; }
   .decision { grid-template-columns: 1fr 1.15fr; }
   .review { grid-template-columns: auto; }
   .review h3 { margin-top: 6px; }
-  .dock-revisions strong { display: block; }
   .case-index a > span { gap: 8px; }
 }
 @media (max-width: 760px) {
@@ -483,12 +478,8 @@ html:has(#film-player[open]) { overflow: hidden; }
   .pair:is(.assembly,.systems,.field) { grid-template-columns: 1fr; gap: 26px; }
   .assembly figure:last-child { display: grid; align-items: center; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: var(--gutter); }
   .assembly figure:last-child figcaption { margin: 0; }
-  .dock-revisions { grid-template-columns: repeat(3,1fr); gap: 20px 12px; }
-  .dock-revisions small { margin: 8px 8px 0 0; }
-  .dock-revisions strong { display: inline; }
   .film-copy { gap: 10px; }
-  .case figcaption { margin-top: 8px; }
-  .case figcaption, .dock-revisions p { font-size: .84rem; }
+  .case figcaption { margin-top: 8px; font-size: .84rem; }
   .eyebrow { font-size: .69rem; }
 }
 @media (max-width: 570px) {
@@ -499,11 +490,6 @@ html:has(#film-player[open]) { overflow: hidden; }
   .case-index { gap: 12px; }
   .case-index img, .case-index .icos-still { aspect-ratio: 4/3; }
   .case-index .icos-still img { mask-image: none; background: #f2f3f3; }
-  .dock-revisions { grid-template-columns: 1fr; gap: 12px; }
-  .dock-revisions li { display: grid; grid-template-columns: 32% auto 1fr; gap: 0 10px; align-items: end; }
-  .dock-revisions img { grid-row: span 2; }
-  .dock-revisions small { margin: 0 0 3px; }
-  .dock-revisions p { align-self: start; grid-column: 2 / -1; }
   .diagnosis .pair { grid-template-columns: 1fr; gap: 22px; }
   .review { padding: 20px 18px; }
   .review li { grid-template-columns: 5.6rem 1fr; }

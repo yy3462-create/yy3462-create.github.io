@@ -9,9 +9,9 @@
       labels: { brief: 'One dock, 20 faces', out: 'Steel pin', in: 'Loose part', sim: 'CAD check', test: 'Bolt travel', choose: 'Two spring bolts', build: 'A stuck bolt' },
       beats: [
         ['brief', 'My brief', 'I wanted one leg mount that could fit any of the 20 faces on the ICOS shell.', 'icos-builds', 'See ICOS'],
-        ['gpt', 'GPT proposes', 'A steel pin could lock the leg to the shell. Pull the pin to move the leg.', 'design-revisions', 'V82'],
+        ['gpt', 'GPT proposes', 'A steel pin could lock the leg to the shell. Pull the pin to move the leg.', 'lock-review', 'Pin review'],
         ['claude', 'Claude challenges', 'Every swap leaves a loose pin. What happens if it gets lost?', 'lock-review', 'See the lock'],
-        ['choose', 'My decision', 'I chose two printed spring bolts. Both stay attached to the leg during a swap.', 'design-revisions', 'V83'],
+        ['choose', 'My decision', 'I chose two printed spring bolts. Both stay attached to the leg during a swap.', 'icos-leg-dock', 'See the bolts'],
         ['simulation', 'CAD check', 'Before printing, I checked how the bolts slide into the shell as the leg seats.', 'lock-review', 'Bolt motion'],
         ['build', 'First print', 'One bolt stuck. I sent a close-up and one line of feedback.', 'bolt-test', 'See the photo'],
         ['feedback', 'Back to CAD', 'The matching CAD view revealed the problem. The left and right bolts were reversed.', 'bolt-test', 'Compare views']
