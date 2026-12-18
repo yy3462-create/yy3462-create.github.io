@@ -17,57 +17,89 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=education-1">
   <link rel="stylesheet" href="./workflow-revisions.css?v=layouts-2">
-  <style>
-    .workflow-intro { align-items: baseline; row-gap: 6px; }
-    .film-meta { color: var(--teal); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    #film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
-    #sound {
-      border: 0;
-      background: none;
-      color: inherit;
-      font: inherit;
-      padding: 0 0 0 10px;
-      cursor: pointer;
-    }
-    #sound:hover { text-decoration: underline; }
-    /* Keep the native playback controls in view on shorter laptop screens. */
-    @media (min-width: 961px) and (max-height: 920px) {
-      .wrap { max-width: max(840px, calc((100svh - 224px) * 16 / 9)); }
-      .workflow-tools { padding-block: 18px 14px; }
-      .workflow-intro { margin-bottom: 18px; }
-    }
-    @media (max-width: 570px) {
-      .film-meta { font-size: .81rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="./becoming.css?v=chapters-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Culture</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261218" target="_blank" rel="noopener">Résumé</a></nav></div></header>
   <main id="main" class="wrap workflow">
     <div class="workflow-tools">
       <a href="./#project-gallery"><span aria-hidden="true">←</span> Selected work</a>
-      <button type="button" id="sound" aria-controls="film" hidden>Unmute</button>
+      <button type="button" id="sound" aria-controls="film" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
+          <path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+        <span>Unmute</span>
+      </button>
     </div>
     <header class="workflow-intro">
       <h1 id="title">Becoming</h1>
-      <p class="film-meta">Droplet · Short film · 2026 · 3:24</p>
+      <p class="film-meta">Droplet <span>/</span> Robotics Studio <span>/</span> 2026 <span>/</span> 03:24</p>
     </header>
-    <figure>
-      <video id="film" width="1920" height="1080" aria-labelledby="title" playsinline autoplay controls
-             poster="./assets/studio/becoming-reflections.webp" src="./assets/studio/becoming-1080p.mp4">
-        <a href="./assets/studio/becoming-1080p.mp4">Watch Becoming (MP4)</a>
-      </video>
-    </figure>
+    <video id="film" width="1920" height="1080" aria-labelledby="title" playsinline autoplay controls
+           poster="./assets/studio/becoming-reflections.webp" src="./assets/studio/becoming-1080p.mp4">
+      <a href="./assets/studio/becoming-1080p.mp4">Watch Becoming (MP4)</a>
+    </video>
+    <nav class="chapters" aria-label="Film highlights" hidden>
+      <button type="button" data-start="60" data-end="89" aria-controls="film">
+        <span class="still still-gait"><img src="./assets/studio/becoming/simulation.webp" alt=""></span>
+        <span class="scene">Gait Simulation<span class="cue">01:00</span></span>
+      </button>
+      <button type="button" data-start="89" data-end="130" aria-controls="film">
+        <span class="still still-assembly"><img src="./assets/studio/becoming/assembly.webp" alt=""></span>
+        <span class="scene">Leg Assembly<span class="cue">01:29</span></span>
+      </button>
+      <button type="button" data-start="171" data-end="189" aria-controls="film">
+        <span class="still still-transfer"><img src="./assets/studio/becoming/sim2real.webp" alt=""></span>
+        <span class="scene">Sim2Real<span class="cue">02:51</span></span>
+      </button>
+    </nav>
   </main>
   <footer class="site-footer wrap"><span>© 2026 Yue Yao</span><a href="./#work">Return to portfolio ↑</a></footer>
   <script>
     const film = document.getElementById('film');
     const sound = document.getElementById('sound');
-    film.addEventListener('volumechange', () => { sound.hidden = !film.muted; });
+    const chapters = document.querySelector('.chapters');
+    const scenes = [...chapters.querySelectorAll('button')];
+    const label = sound.querySelector('span');
+
+    function showSound() {
+      sound.dataset.muted = String(film.muted);
+      label.textContent = film.muted ? 'Unmute' : 'Mute';
+    }
+    film.addEventListener('volumechange', showSound);
     sound.addEventListener('click', () => {
-      film.muted = false;
-      if (film.paused) film.play().catch(() => {});
+      film.muted = !film.muted;
+      if (!film.muted && film.paused) film.play().catch(() => {});
     });
+    showSound();
+    sound.hidden = false;
+
+    let current;
+    function showScene() {
+      const time = film.currentTime;
+      const scene = scenes.find(item => time >= Number(item.dataset.start) && time < Number(item.dataset.end));
+      if (scene === current) return;
+      if (current) current.removeAttribute('aria-current');
+      if (scene) scene.setAttribute('aria-current', 'time');
+      current = scene;
+    }
+    for (const scene of scenes) {
+      scene.addEventListener('click', () => {
+        film.currentTime = Number(scene.dataset.start);
+        showScene();
+        film.play().catch(() => {});
+        if (film.getBoundingClientRect().top < 0) {
+          film.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      });
+    }
+    film.addEventListener('timeupdate', showScene);
+    film.addEventListener('seeked', showScene);
+    showScene();
+    chapters.hidden = false;
+
     // Direct visits may need muted autoplay. The native player remains usable if both attempts are blocked.
     film.play().catch(error => {
       if (error.name !== 'NotAllowedError') return;
