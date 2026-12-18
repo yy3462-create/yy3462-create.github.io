@@ -215,13 +215,18 @@
   gap: 6px 10px;
 }
 .essay-pair figcaption {
-  color: var(--ink);
+  color: #292b2e;
   margin-top: 9px;
-  font: 400 clamp(1.14rem, 1.8vw, 1.45rem)/1.28 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.023em;
+  font: 600 1rem/1.4 var(--font);
+  letter-spacing: -.015em;
+}
+.essay-pair figcaption cite {
+  font-style: normal;
+  font-weight: 450;
+  text-wrap: balance;
 }
 .essay-pair a:not(.art-image) {
-  color: #273735;
+  color: var(--accent);
   font: 500 .83rem/1.5 var(--font);
   letter-spacing: 0;
   text-decoration: none;
@@ -304,7 +309,7 @@
   .art-culture h3 { font-size: .69rem; letter-spacing: .085em; }
   .art-notes summary { top: 8px; }
   .art-notes summary, .character-heading .motion-toggle { font-size: .75rem; }
-  .essay-pair figcaption { font-size: 1.1rem; }
+  .essay-pair figcaption { font-size: .9rem; }
   .art-comma { display: none; }
   .essay-pair cite { display: block; }
   .essay-pair figcaption a:not(.art-image) { font-size: .78rem; padding: 4px 0; }
@@ -314,7 +319,6 @@
   .character-films { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
 }
 @media (max-width: 400px) {
-  .essay-pair figcaption { font-size: 1rem; }
   .art-essays h3 { padding-right: 108px; }
 }
 @media (max-width: 355px) {
