@@ -28,6 +28,7 @@
   function updateButton() {
     for (const button of buttons) {
       button.textContent = enabled ? 'Pause motion' : 'Play motion';
+      button.dataset.motion = enabled ? 'playing' : 'paused';
       button.hidden = false;
     }
   }
@@ -85,10 +86,13 @@
 
   if (player && typeof player.showModal === 'function') {
     const film = player.querySelector('video');
+    const title = player.querySelector('#film-player-title');
+    const defaultTitle = title.textContent;
     for (const link of document.querySelectorAll('[data-full-film]')) {
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        title.textContent = link.dataset.title || defaultTitle;
         player.showModal();
         videos.forEach(sync);
         film.src = link.href;
