@@ -5,8 +5,9 @@
 <meta property="og:title" content="AI Design Workflow for Robotics | Yue Yao"><meta property="og:description" content="How Yue Yao uses GPT, Claude and MuJoCo to design a biped and a modular robot, then tests the printed parts."><meta property="og:type" content="website"><meta property="og:url" content="https://yy3462-create.github.io/robotics.html"><meta property="og:image" content="https://yy3462-create.github.io/assets/studio/becoming-poster.webp">
 <meta property="og:image:alt" content="Droplet, a printed biped with a black lattice shell">
 <link rel="stylesheet" href="./styles.css?v=20260914-candidate"><link rel="stylesheet" href="./studio.css?v=art-and-becoming">
-<link rel="stylesheet" href="./workflow-revisions.css?v=design-loop-2">
+<link rel="stylesheet" href="./workflow-revisions.css?v=map-1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E"><script src="./motion.js?v=design-loop-2" defer></script>
+<script src="./workflow-map.js?v=map-1" defer></script>
 </head><body id="ai-cad-workflow"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Yue Yao, home"><span class="brand-mark" aria-hidden="true">Y.</span><span>Yue Yao</span></a><nav aria-label="Main navigation"><a href="./#about">About</a><a href="./#work">Projects</a><a href="./#research">Publications</a><a href="./#writing">Art &amp; Writing</a><a href="./#experience">Experience</a><a href="./assets/yue-yao-resume.pdf?v=20261113" target="_blank" rel="noopener">Résumé</a></nav></div></header>
 
 <main id="main" class="wrap workflow">
@@ -16,38 +17,161 @@
   </div>
   <header class="workflow-intro">
     <h1>AI Design Workflow</h1>
-    <p>I use GPT and Claude to develop and cross-check robot designs. Here’s how I chose a body for Droplet and a leg mount for ICOS.</p>
+    <div class="map-modes" role="group" aria-label="Explore a design example" hidden>
+      <button type="button" data-case="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-case="droplet" aria-pressed="false">Droplet</button>
+      <button type="button" data-case="icos" aria-pressed="false">ICOS</button>
+    </div>
   </header>
 
-  <ol class="design-loop" aria-label="How I design a robot">
-    <li>
-      <svg viewBox="0 0 52 52" aria-hidden="true">
-        <path d="M4 39H48M9 9V45M42 7V45" class="guide"/>
-        <path d="M6 32Q12 12 27 12C38 12 44 21 44 29L43 33H19Z"/>
-        <path d="M6 32Q14 22 30 21Q40 21 44 29M26 12Q17 23 19 33M33 13Q26 22 29 33"/>
-        <circle cx="19" cy="33" r="2.4"/><circle cx="27" cy="12" r="2.4"/>
+  <section class="design-map" aria-label="From a design brief to a working robot" data-stage="debate">
+    <div class="drawing">
+      <div class="map-headings" aria-hidden="true">
+        <span>01 &nbsp; Brainstorm</span><span>02 &nbsp; Co-design</span><span>03 &nbsp; Build</span>
+      </div>
+      <svg class="routes wide" viewBox="0 0 1200 350" fill="none" aria-hidden="true">
+        <defs>
+          <marker id="arrow" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="10" refX="7" refY="5"><path fill="#b7cecb" d="M0 0 8 5 0 10 2 5Z"/></marker>
+          <marker id="back" orient="auto" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="10" refX="7" refY="5"><path fill="#f3b27f" d="M0 0 8 5 0 10 2 5Z"/></marker>
+        </defs>
+        <path class="link" d="M203 140H270"/>
+        <path class="link" d="M655 140H729"/>
+        <path class="link" d="M878 140H951"/>
+        <path class="link sim-wire" d="M344 210V236Q344 254 362 254H380"/>
+        <path class="link sim-wire" d="M549 254H567Q585 254 585 236V210"/>
+        <path class="return-wire" d="M1060 279V291Q1060 311 1040 311H691Q672 311 672 292V228Q672 210 654 210H623"/>
       </svg>
-      <div><h2>Brainstorm</h2><p>I give an image model visual references and refine the sketches it returns.</p></div>
-    </li>
-    <li>
-      <svg viewBox="0 0 52 52" aria-hidden="true">
-        <path d="M26 4 46 15V37L26 48 6 37V15Z M6 15 26 11 46 15 40 34 26 48 12 34Z M26 4V11L12 34H40L26 11M6 37 12 34M46 37 40 34"/>
-        <path d="M6 15 26 26 46 15M26 26V48" class="guide"/>
-        <circle cx="26" cy="11" r="2.3"/><circle cx="12" cy="34" r="2.3"/><circle cx="40" cy="34" r="2.3"/>
+      <svg class="routes narrow" viewBox="0 0 340 423" fill="none" aria-hidden="true">
+        <defs>
+          <marker id="small-arrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="8" refX="6" refY="4"><path fill="#b7cecb" d="M0 0 7 4 0 8 1 4Z"/></marker>
+          <marker id="small-back" orient="auto" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="8" refX="6" refY="4"><path fill="#f3b27f" d="M0 0 7 4 0 8 1 4Z"/></marker>
+        </defs>
+        <path class="link" d="M63 76V96"/>
+        <path class="link" d="M64 190V225Q64 237 76 237H94"/>
+        <path class="link" d="M244 237H255Q267 237 267 225V190"/>
+        <path class="link" d="M61 248V277"/>
+        <path class="link" d="M121 321H202"/>
+        <path class="return-wire" d="M303 282H310Q325 282 325 266V156Q325 144 315 144"/>
       </svg>
-      <div><h2>Co-design</h2><p>I set the hardware limits. GPT and Claude review the CAD, and I test motion in MuJoCo.</p></div>
-    </li>
-    <li>
-      <svg viewBox="0 0 52 52" aria-hidden="true">
-        <path d="M5 15V36M47 15V36M26 26V48M26 4V26" class="guide"/>
-        <path d="M5 15 26 4 47 15 26 26ZM5 15V19L26 30 47 19V15M26 26V30"/>
-        <ellipse cx="26" cy="15" rx="7" ry="3.6"/>
-        <path d="M15 30 5 35 26 46 47 35 37 30M5 35V39L26 50 47 39V35M26 46V50"/>
-        <path d="M20 33Q26 37 32 33"/>
-      </svg>
-      <div><h2>Build &amp; test</h2><p>I assemble the parts. If a part sticks, I photograph it and reopen the CAD review.</p></div>
-    </li>
-  </ol>
+      <button class="station brief" data-step="brief" type="button" aria-pressed="false" aria-controls="map-reading">
+        <svg class="draft modular" viewBox="0 0 160 132" fill="none" aria-hidden="true">
+          <g class="construction">
+            <circle cx="80" cy="64" r="52"/>
+            <path d="M10 40H150M10 85H150M80 4V122M24 23 135 105M22 107 133 22M25 116V10M135 116V10"/>
+          </g>
+          <g class="draft-stroke">
+            <path d="M55 21 101 18 132 56 116 97 74 115 36 91 28 46Z"/>
+            <path d="M55 21 69 49 101 18 106 62 132 56M28 46 69 49 106 62 116 97 74 115 62 82 36 91M28 46 62 82 69 49M62 82 116 97"/>
+            <path d="M69 49 106 62 62 82Z" fill="#afdfd5" fill-opacity=".12"/>
+            <path d="m71 55 24 8 -27 14Z"/>
+            <circle cx="69" cy="49" r="2.5"/><circle cx="106" cy="62" r="2.5"/><circle cx="62" cy="82" r="2.5"/>
+          </g>
+        </svg>
+        <svg class="draft shell" viewBox="0 0 160 132" fill="none" aria-hidden="true">
+          <g class="construction">
+            <path d="M4 85H156M4 42H153M17 28V101M139 22V110M76 15V115M14 92 142 40M42 28 122 110"/>
+            <circle cx="99" cy="64" r="46"/><ellipse cx="95" cy="64" rx="36" ry="45" transform="rotate(38 95 64)"/>
+          </g>
+          <g class="draft-stroke">
+            <path d="M17 76Q44 43 76 38C103 33 133 44 139 77L128 86 65 86Z" fill="#e5fffa" fill-opacity=".06"/>
+            <path d="M17 76C43 63 74 54 102 56Q128 58 139 77M17 76Q70 68 127 83M61 84C60 54 76 38 92 37M96 86Q100 41 82 37M118 85Q134 55 103 39M65 86 60 92 118 92 127 86"/>
+            <path d="M23 105H136M23 101V109M136 101V109M78 100V110"/>
+            <circle cx="17" cy="76" r="2.5"/><circle cx="139" cy="77" r="2.5"/>
+          </g>
+        </svg>
+        <strong>My brief</strong><span data-label="brief">Form &amp; constraints</span>
+      </button>
+
+      <button class="station debate" data-step="debate" type="button" aria-pressed="true" aria-label="GPT and Claude debate" aria-controls="map-reading">
+        <span class="model gpt">GPT</span>
+        <span class="exchange">
+          <svg viewBox="0 0 140 132" fill="none" aria-hidden="true">
+            <path id="propose" d="M7 52C40 25 98 25 131 52"/><path class="signal" d="M7 52C40 25 98 25 131 52"/>
+            <path class="tip" d="m126 42 6 11 -12 -2"/>
+            <path id="challenge" d="M132 80C99 107 41 107 8 80"/><path class="signal" d="M132 80C99 107 41 107 8 80"/>
+            <path class="tip" d="m14 90 -7 -11 13 2"/>
+          </svg>
+          <span data-label="out">Propose</span>
+          <span data-label="in">Challenge</span>
+        </span>
+        <span class="model claude">Claude</span>
+      </button>
+
+      <button class="station simulation" type="button" data-step="simulation" aria-pressed="false" aria-controls="map-reading">
+        <strong data-label="sim">MuJoCo</strong>
+        <span data-label="test">Simulate &amp; score</span>
+      </button>
+
+      <button class="station choose" type="button" data-step="choose" aria-pressed="false" aria-controls="map-reading">
+        <svg viewBox="0 0 140 132" fill="none" aria-hidden="true">
+          <path d="M70 2 134 66 70 130 6 66Z" stroke="currentColor" opacity=".55" stroke-dasharray="2 4"/>
+          <path d="M70 11 125 66 70 121 15 66Z" fill="currentColor"/>
+          <path d="m50 65 14 14 26-28" fill="none" stroke="#122826" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>My decision</strong><span data-label="choose">What to print</span>
+      </button>
+
+      <button class="station build" data-step="build" type="button" aria-pressed="false" aria-controls="map-reading">
+        <svg class="machine biped" viewBox="0 0 190 132" aria-hidden="true" fill="none">
+          <g class="construction">
+            <path d="M18 101 94 86 171 104 94 128Z M43 109 120 92M71 119 146 98M44 96 124 120M70 91 150 112M94 2V129"/>
+            <ellipse cx="94" cy="106" rx="57" ry="15"/>
+          </g>
+          <g stroke="currentColor" fill="#193934" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M67 35C57 13 82 1 104 9Q118 14 130 30L122 38Z"/>
+            <path fill="none" d="M66 30Q80 27 128 30M66 23Q82 17 120 20M71 15Q94 11 105 13M73 35Q68 21 82 10M83 36Q79 16 91 7M94 36Q100 13 99 8M104 37Q109 22 104 11M116 38Q118 23 111 13"/>
+            <path d="M77 36V45L109 47 118 43V38Z"/>
+            <path d="M75 45 69 66 77 86V97H87V84L80 64 86 45ZM69 95H88V107H69Z"/>
+            <path d="M54 107 80 103 94 107 71 113 54 110Z"/>
+            <path d="M98 47 94 70 102 89 101 103H111V88L105 69 112 47ZM95 101H114V114H95Z"/>
+            <path d="M80 114 105 110 124 114 96 122 80 118Z"/>
+            <path fill="none" d="M77 48Q54 60 73 70M108 50Q114 70 100 70M109 88Q132 102 113 108"/>
+            <g stroke-width="2">
+              <circle cx="80" cy="46" r="5"/><circle cx="75" cy="66" r="5"/><circle cx="81" cy="86" r="4"/><circle cx="76" cy="101" r="4"/>
+              <circle cx="106" cy="49" r="5"/><circle cx="100" cy="70" r="5"/><circle cx="107" cy="89" r="4"/><circle cx="102" cy="108" r="4"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="machine quadruped" viewBox="0 0 190 132" aria-hidden="true" fill="none">
+          <g class="construction">
+            <path d="M2 88 89 59 187 91 98 127Z M10 92 100 62M43 104 132 73M72 116 162 83M42 75 133 112M67 66 163 101M16 83 108 123M93 5V117"/>
+            <ellipse cx="94" cy="91" rx="74" ry="26"/>
+          </g>
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path d="M64 51 40 40 22 48 9 79M120 49 142 33 164 42 179 77" stroke="currentColor" stroke-width="5"/>
+            <path d="M64 51 40 40 22 48 9 79M120 49 142 33 164 42 179 77" stroke="#193e38" stroke-width="3"/>
+            <g fill="#163b37" stroke="currentColor" stroke-width="1.6">
+              <circle cx="40" cy="40" r="5"/><circle cx="22" cy="48" r="4"/><circle cx="9" cy="79" r="3"/>
+              <circle cx="142" cy="33" r="5"/><circle cx="164" cy="42" r="4"/><circle cx="179" cy="77" r="3"/>
+              <path d="M61 41 82 20 110 23 128 43 121 68 103 80 78 75 60 58Z"/>
+              <path d="M61 41 92 40 82 20M110 23 92 40 128 43 108 62 92 40 76 60 61 41M60 58 76 60 78 75M76 60 103 80 108 62 121 68M76 60 108 62"/>
+              <path d="m81 57 11-12 10 12Z" fill="currentColor" opacity=".55"/>
+            </g>
+            <path d="M74 61 50 75 38 102 27 112M113 61 138 72 153 99 164 103" stroke="currentColor" stroke-width="8"/>
+            <path d="M74 61 50 75 38 102 27 112M113 61 138 72 153 99 164 103" stroke="#153430" stroke-width="5"/>
+            <g fill="#173933" stroke="currentColor" stroke-width="2">
+              <circle cx="74" cy="61" r="7"/><circle cx="50" cy="75" r="6"/><circle cx="38" cy="102" r="5"/>
+              <circle cx="113" cy="61" r="7"/><circle cx="138" cy="72" r="6"/><circle cx="153" cy="99" r="5"/>
+            </g>
+            <path d="m24 114 5-4m139-5-7-3" stroke="currentColor" stroke-width="4"/>
+          </g>
+        </svg>
+        <strong>Build &amp; test</strong><span data-label="build">Physical prototype</span>
+      </button>
+      <span class="return-label">Photo + feedback</span>
+    </div>
+    <div class="map-caption">
+      <div id="map-reading" aria-live="polite" aria-atomic="true">
+        <strong>Model debate</strong>
+        <p>GPT proposes a part. Claude looks for ways it could fail. I decide what to revise and what to test.</p>
+      </div>
+      <div class="step-controls" hidden>
+        <button type="button" aria-label="Previous step" data-direction="-1">←</button>
+        <span class="readout">02 / 05</span>
+        <button type="button" aria-label="Next step" data-direction="1">→</button>
+      </div>
+    </div>
+  </section>
 
   <nav class="case-index" aria-label="Robot case studies">
     <a href="#droplet">
@@ -75,18 +199,18 @@
       </figure>
       <div class="case-copy">
         <h3>From sculpture to silhouette</h3>
-        <p>I started with photographs of sculptures and furniture. After each round of AI sketches, I asked for a slimmer profile. Gradually, the shell took the shape of a drop.</p>
-        <p>My limit was eight servos. Each extra leg meant fewer powered joints per leg, so I compared three layouts in simulation before choosing the biped.</p>
+        <p>I used sculpture and furniture as references, asking for a slimmer profile with each sketch.</p>
+        <p>With eight servos, each extra leg meant fewer joints per leg.</p>
       </div>
     </div>
-    <div class="pair gaits">
+    <div class="pair gaits" id="gait-comparison">
       <figure>
         <a class="clip" data-full-film data-title="Comparing four, three and two legs" aria-haspopup="dialog" href="./assets/studio/droplet-leg-count-simulation.mp4" aria-label="Enlarge video, Comparing four, three and two legs">
           <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1276" height="424" poster="./assets/studio/droplet-leg-count-simulation.webp" aria-label="Three different leg layouts move side by side in simulation" aria-describedby="droplet-compare-caption">
             <source src="./assets/studio/droplet-leg-count-simulation.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="droplet-compare-caption"><strong>MuJoCo comparison</strong> An automated loop tested four, three and two legs, scoring 132 simulated walks per design.</figcaption>
+        <figcaption id="droplet-compare-caption"><strong>MuJoCo comparison</strong> I ran 132 simulations per layout, comparing two, three and four legs.</figcaption>
       </figure>
       <figure>
         <a class="clip" data-full-film data-title="Droplet in MuJoCo" aria-haspopup="dialog" href="./assets/studio/droplet-gait.mp4" aria-label="Enlarge video, Droplet in MuJoCo">
@@ -94,19 +218,19 @@
             <source src="./assets/studio/droplet-gait.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="gait-caption"><strong>Selected design</strong> Two legs gave me four powered joints per leg. These are two views of the simulated gait.</figcaption>
+        <figcaption id="gait-caption"><strong>Selected design</strong> Two legs, four powered joints each.</figcaption>
       </figure>
     </div>
 
-    <aside class="review" aria-labelledby="night-title">
+    <aside class="review" id="file-review" aria-labelledby="night-title">
       <div class="review-lead">
         <p class="eyebrow">October 10 &nbsp; / &nbsp; New York</p>
         <h3 id="night-title">An overnight design review</h3>
       </div>
       <ol>
-        <li><b>01:10</b><p>I asked GPT to review Claude’s build files and Claude to verify the results.</p></li>
-        <li><b>43 rounds</b><p>Claude reported a match. GPT flagged seven files that still differed.</p></li>
-        <li><b>09:12</b><p>The morning report listed what to keep, what to change and what to test.</p></li>
+        <li><b>01:10</b><p>I asked GPT and Claude to cross-check the build files.</p></li>
+        <li><b>43 rounds</b><p>Claude reported a match. GPT flagged seven files.</p></li>
+        <li><b>09:12</b><p>I had a list of what to keep, change and test.</p></li>
       </ol>
     </aside>
 
@@ -119,7 +243,7 @@
             <source src="./assets/studio/droplet-assembly-guide.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="leg-caption"><strong>12-step CAD guide</strong> The AI-generated guide shows when to thread the servo cable through the knee, before the lower leg blocks access. <a class="detail-link" data-full-film data-title="Droplet · Leg assembly" aria-haspopup="dialog" href="./assets/studio/workflow-leg.mp4">Full leg assembly ↗</a></figcaption>
+        <figcaption id="leg-caption"><strong>12-step CAD guide</strong> Thread the cable through the knee before fitting the lower leg. <a class="detail-link" data-full-film data-title="Droplet · Leg assembly" aria-haspopup="dialog" href="./assets/studio/workflow-leg.mp4">Full leg assembly ↗</a></figcaption>
       </figure>
         <figure>
         <a class="clip" data-full-film data-title="Manual joint check" aria-haspopup="dialog" href="./assets/studio/droplet-printed-joint.mp4" aria-label="Enlarge video, Manual joint check">
@@ -130,14 +254,14 @@
         <figcaption id="joint-caption"><strong>Printed leg</strong> I moved the joint by hand to check its travel.</figcaption>
       </figure>
       </div>
-      <div class="pair field">
+      <div class="pair field" id="bench-test">
         <figure>
         <a class="clip" data-full-film data-title="Supported stepping test" aria-haspopup="dialog" href="./assets/studio/droplet-bench-cad.mp4" aria-label="Enlarge video, Supported stepping test">
           <video loop muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="800" height="600" poster="./assets/studio/droplet-bench-cad-poster.webp" aria-label="Droplet CAD alongside the printed biped stepping with support" aria-describedby="droplet-test-caption">
             <source src="./assets/studio/droplet-bench-cad.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="droplet-test-caption"><strong>Supported stepping test</strong> Our team drove four servos per leg with a Raspberry Pi. A hand steadies the torso as the feet step in place.</figcaption>
+        <figcaption id="droplet-test-caption"><strong>Supported stepping test</strong> Our team used a Raspberry Pi to drive the legs while supporting the torso.</figcaption>
       </figure>
         <section id="becoming" aria-labelledby="becoming-title">
           <a class="clip" data-full-film data-title="Becoming" aria-haspopup="dialog" href="./assets/studio/becoming-1080p.mp4" aria-label="Watch the full film, Becoming">
@@ -171,9 +295,9 @@
         <figcaption id="icos-4332-caption"><strong>ICOS 4332</strong> <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/assembly-v88/" target="_blank" rel="noopener noreferrer">Explore the CAD assembly ↗</a></figcaption>
       </figure>
       <div class="case-copy">
-        <h3>Moving the legs, keeping the shell</h3>
-        <p>To study how leg placement affects walking, I needed to move the same legs between different faces of the ICOS shell.</p>
-        <p>I asked GPT and Claude to review a common mount for all twenty triangles. The challenge was to secure the leg while keeping it easy to remove.</p>
+        <h3>A removable leg mount</h3>
+        <p>I wanted to test different gaits without reprinting the shell.</p>
+        <p>The mount had to hold the leg securely and release it quickly.</p>
         <a class="detail-link" href="./assets/studio/icos-cad-annotated.webp" target="_blank" rel="noopener">Shell geometry and servo mount ↗</a>
       </div>
     </div>
@@ -181,23 +305,23 @@
       <h3 id="dock-revisions-title">Five revisions in four days</h3>
       <ol class="dock-revisions">
         <li><img src="./assets/studio/icos-dock-v79.webp" width="460" height="312" loading="lazy" alt="Two latches on a separate plate">
-          <small>V79</small><strong>Dock plate</strong><p>Two latches on a separate plate.</p></li>
+          <small>V79</small><strong>Dock plate</strong></li>
         <li><img src="./assets/studio/icos-dock-v80.webp" width="460" height="312" loading="lazy" alt="The rim sits flush with the shell">
-          <small>V80</small><strong>Integrated rim</strong><p>The rim becomes part of the shell.</p></li>
+          <small>V80</small><strong>Integrated rim</strong></li>
         <li><img src="./assets/studio/icos-dock-v81.webp" width="460" height="312" loading="lazy" alt="A common mounting surface for the leg">
-          <small>V81</small><strong>Shared mount</strong><p>One interface for every face.</p></li>
+          <small>V81</small><strong>Shared mount</strong></li>
         <li><img src="./assets/studio/icos-dock-v82.webp" width="460" height="312" loading="lazy" alt="Faded CAD proposal with a steel pin at the edge">
-          <small>V82</small><strong>Steel pin</strong><p>Proposed in CAD and never built.</p></li>
+          <small>V82</small><strong>Steel pin</strong><p>CAD only</p></li>
         <li><img src="./assets/studio/icos-dock-v83.webp" width="460" height="312" loading="lazy" alt="Two spring bolts in red on the leg mount">
-          <small>V83</small><strong>Spring bolts</strong><p>Two printed bolts secure the leg.</p></li>
+          <small>V83</small><strong>Spring bolts</strong><p>Printed</p></li>
       </ol>
-      <div class="spread decision">
+      <div class="spread decision" id="lock-review">
         <div class="case-copy">
           <h3 id="design-review-title">Why I dropped the pin</h3>
           <dl>
-            <div><dt>GPT</dt><dd>Proposed a steel pin to hold the leg in place.</dd></div>
-            <div><dt>Claude</dt><dd>Pointed out that each pin would be another loose part to track during a swap.</dd></div>
-            <div><dt>My choice</dt><dd>I chose two printed spring bolts and checked their travel in CAD before printing the dock.</dd></div>
+            <div><dt>GPT</dt><dd>A steel pin could lock the leg.</dd></div>
+            <div><dt>Claude</dt><dd>The pin could get lost during a swap.</dd></div>
+            <div><dt>My choice</dt><dd>Two printed spring bolts stay with the leg.</dd></div>
           </dl>
         </div>
         <figure id="icos-leg-dock">
@@ -206,19 +330,19 @@
             <source src="./assets/studio/icos-spring-bolt-dock.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="dock-caption"><strong>V83 in CAD</strong> The two bolts slide into the shell as the leg seats.</figcaption>
+        <figcaption id="dock-caption"><strong>V83 in CAD</strong> Both bolts engage as the leg seats.</figcaption>
       </figure>
       </div>
     </section>
-    <section class="sequence diagnosis" aria-labelledby="diagnosis-title">
+    <section class="sequence diagnosis" id="bolt-test" aria-labelledby="diagnosis-title">
       <p class="eyebrow">October 6 &nbsp; / &nbsp; First assembly</p>
       <h3 id="diagnosis-title">When the first bolt stuck</h3>
       <div class="pair">
         <figure><img src="./assets/studio/icos-dock-print.webp" width="824" height="460" alt="The printed bolt caught inside its slot" loading="lazy">
-          <figcaption><strong>Photograph</strong> “It’s stuck — the bolt won’t pop out.” I sent this close-up and that single line for review.</figcaption>
+          <figcaption><strong>My feedback</strong> “It’s stuck — the bolt won’t pop out.”</figcaption>
         </figure>
         <figure><img src="./assets/studio/icos-dock-cad.webp" width="824" height="463" alt="The same slot in CAD with the bolt highlighted in red" loading="lazy">
-          <figcaption><strong>Matching CAD view</strong> Comparing the slot from the same angle made the assembly error clear. The left and right bolts were reversed.</figcaption>
+          <figcaption><strong>Matching CAD view</strong> The left and right bolts were reversed.</figcaption>
         </figure>
       </div>
     </section>
@@ -231,7 +355,7 @@
             <source src="./assets/studio/workflow-tray.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="tray-caption"><strong>Electronics tray</strong> The boards sit inside the shell. I checked the installation order in CAD to keep the Raspberry Pi cable accessible.</figcaption>
+        <figcaption id="tray-caption"><strong>Electronics tray</strong> I checked cable access in CAD before fitting the Raspberry Pi.</figcaption>
       </figure>
         <figure>
         <a class="clip" data-full-film data-title="ICOS · Shared shell simulation" aria-haspopup="dialog" href="./assets/studio/icos-shared-shell-simulation.mp4" aria-label="Enlarge video, ICOS · Shared shell simulation">
@@ -239,7 +363,7 @@
             <source src="./assets/studio/icos-shared-shell-simulation.mp4" type="video/mp4">
           </video>
         </a>
-        <figcaption id="icos-shared-caption"><strong>Leg layouts</strong> I compared four configurations on the same shell. This simulation shows one asymmetric gait. <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">Compare all four ↗</a></figcaption>
+        <figcaption id="icos-shared-caption"><strong>Leg layouts</strong> One asymmetric gait in simulation. <a class="detail-link" href="https://yy3462-create.github.io/icos-weekly-update/four-robots/#robot3" target="_blank" rel="noopener noreferrer">Compare all four ↗</a></figcaption>
       </figure>
       </div>
     </section>
