@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 8L16 17L24 8M16 17V25' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=education-1">
-  <link rel="stylesheet" href="./workflow-revisions.css?v=layouts-2">
-  <style>
+  <link id="film-theme" rel="stylesheet" href="./workflow-revisions.css?v=layouts-2">
+  <style id="film-styles">
     .workflow-intro { align-items: baseline; row-gap: 6px; }
     .film-meta { color: var(--teal); font-size: .9rem; font-variant-numeric: tabular-nums; }
     .film-frame { position: relative; }
@@ -178,56 +178,6 @@
     </details>
   </main>
   <footer class="site-footer wrap"><span>© 2026 Yue Yao</span><a href="./#work">Return to portfolio ↑</a></footer>
-  <script>
-    const film = document.getElementById('film');
-    const startFilm = document.getElementById('start-film');
-    // Keep the opening intact if the browser requires a gesture for sound.
-    function playWithSound() {
-      film.muted = false;
-      film.play().catch(error => {
-        if (error.name === 'NotAllowedError' && film.paused) startFilm.hidden = false;
-      });
-    }
-    startFilm.addEventListener('click', playWithSound);
-    film.addEventListener('play', () => { startFilm.hidden = true; });
-    const chapters = document.querySelector('.chapters');
-    const cues = Array.from(chapters.querySelectorAll('button')).reverse();
-    let currentCue;
-    function highlightChapter() {
-      const time = film.currentTime;
-      const active = cues.find(cue => Number(cue.dataset.start) <= time);
-      if (active === currentCue) return;
-      currentCue?.removeAttribute('aria-current');
-      active?.setAttribute('aria-current', 'time');
-      currentCue = active;
-    }
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    chapters.addEventListener('toggle', () => {
-      if (!chapters.open) return;
-      highlightChapter();
-      const top = film.getBoundingClientRect().top;
-      const bottom = chapters.getBoundingClientRect().bottom;
-      if (bottom <= innerHeight && top >= 0) return;
-      // Keep the whole player and the open chapter strip together when they fit.
-      const spare = innerHeight - (bottom - top);
-      const offset = spare >= 0 ? top - Math.min(12, spare / 2) : bottom - innerHeight;
-      window.scrollBy({ top: offset, behavior: motion.matches ? 'instant' : 'smooth' });
-    });
-    for (const cue of cues) {
-      cue.addEventListener('click', () => {
-        film.currentTime = Number(cue.dataset.start);
-        highlightChapter();
-        film.play().catch(() => {});
-        if (film.getBoundingClientRect().top < 0) {
-          film.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
-        }
-      });
-    }
-    film.addEventListener('timeupdate', () => {
-      if (chapters.open) highlightChapter();
-    });
-    chapters.hidden = false;
-    playWithSound();
-  </script>
+  <script src="./becoming.js?v=sound-1"></script>
 </body>
 </html>
